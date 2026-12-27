@@ -270,14 +270,14 @@ test('11: park - takes the words from standard input, untouched by the shell', (
 
 test('12: a note parked elsewhere does not hide that you were away; /clear is not being away', (t) => {
   const w = world(t);
-  const env = { ...w.env, PARKING_NOTE_AWAY_MS: '1500' };
+  const env = { ...w.env, PARKING_NOTE_AWAY_MS: '4000' };
   const hook = (ev, s, more) => w.hook('claude', ev, { session_id: s, ...more }, { env });
   hook('prompt', 'A', { command_name: 'park', command_args: 'old note' });
-  wait(1700);
+  wait(4300);
   hook('prompt', 'B', { command_name: 'park', command_args: 'from B' });
   assert.match(hook('activity', 'A').systemMessage, /old note[\s\S]*from B/);
   assert.strictEqual(hook('activity', 'B'), null, 'B just parked');
-  wait(1700);
+  wait(4300);
   assert.strictEqual(hook('session-start', 'C', { source: 'clear' }), null);
   assert.strictEqual(hook('activity', 'C'), null, 'you never left');
   hook('session-start', 'A', { source: 'compact' });
