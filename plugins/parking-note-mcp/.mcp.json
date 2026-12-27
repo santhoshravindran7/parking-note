@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "parking-note": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/app/bin/park.js",
+        "mcp"
+      ]
+    }
+  }
+}

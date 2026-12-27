@@ -1,0 +1,60 @@
+{
+  "description": "Shows your parked note when a session opens, and saves /parking-note:park lines without a model call",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/app/bin/park.js",
+              "hook",
+              "claude",
+              "session-start",
+              "plugin"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "matcher": "^parking-note:park$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/app/bin/park.js",
+              "hook",
+              "claude",
+              "prompt",
+              "plugin"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/app/bin/park.js",
+              "hook",
+              "claude",
+              "activity",
+              "plugin"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

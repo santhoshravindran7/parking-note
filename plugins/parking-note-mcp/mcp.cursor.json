@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "parking-note": {
+      "command": "parking-note",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

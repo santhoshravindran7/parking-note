@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking note: leave one line, see it when you come back</title>
+<meta name="description" content="A small open source command for developers. Type one line before you leave a coding session. When you return you see that exact line, how long you were away, and what changed in git.">
+<link rel="canonical" href="https://santhoshravindran7.github.io/parking-note/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Parking note">
+<meta property="og:title" content="Parking note: leave one line, see it when you come back">
+<meta property="og:description" content="Your own words, how long you were away, and what changed in git. For the terminal and your coding tool. Free, MIT.">
+<meta property="og:url" content="https://santhoshravindran7.github.io/parking-note/">
+<meta property="og:image" content="https://santhoshravindran7.github.io/parking-note/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A yellow note tucked under a windscreen wiper, next to the name Parking note.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#14616c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#0c2229;--soft:#48606a;--rule:#c9d3d5;--link:#0f6470;--code:#f1f3ee;--glass:#14616c;--note:#ffe37d;--noteink:#0c2229}
+@media(prefers-color-scheme:dark){:root{--bg:#0b191e;--ink:#e9f0ee;--soft:#a3b7bb;--rule:#2b4249;--link:#7fd0da;--code:#13272e;--glass:#0f4b55;--note:#f6d768}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Seravek,"Gill Sans Nova",Ubuntu,Calibri,Carlito,"Source Sans Pro","Segoe UI",Roboto,system-ui,sans-serif}
+.in{max-width:1080px;margin:auto;padding-inline:max(20px,4vw)}
+code,pre,.term{font-family:ui-monospace,"Cascadia Code","Source Code Pro",Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:.86em}
+a{color:var(--link);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:10px;z-index:9}
+h1{font-size:clamp(34px,5.4vw,54px);line-height:1.06;margin:0 0 18px;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 14px;max-width:66ch}
+section{padding-block:44px;border-top:1px solid var(--rule)}
+
+.top{background:var(--glass);color:#fff;overflow:hidden}
+.top a{color:#fff}.top :focus-visible{outline-color:var(--note)}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-block:14px}
+.top nav a{padding:9px 0}
+.top nav .name{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-right:auto;text-decoration:none}
+.hero{display:grid;gap:8px 48px;padding-block:22px 0}
+.hero p{font-size:19px}
+.pic{display:block;width:100%;max-width:440px;margin:0 auto -34px}
+@media(max-width:480px){.top nav .name{width:100%}}
+@media(min-width:820px){.hero{grid-template-columns:1.1fr 1fr;align-items:center;padding-top:20px}.pic{margin-bottom:-60px;max-width:none}.hero .say{padding-bottom:44px}}
+
+.status{background:var(--noteink);color:#fff}
+.status p{margin:0;padding-block:12px;max-width:none}
+
+.cmd{display:flex;align-items:center;gap:8px;background:var(--code);border-radius:4px;padding:4px 4px 4px 14px;margin:0 0 10px;max-width:520px}
+.cmd code{flex:1;overflow-wrap:anywhere}
+.cmd button{font:inherit;font-size:15px;min-height:44px;min-width:76px;border:0;border-radius:3px;background:transparent;color:var(--link);text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.cmd button:hover{background:var(--rule)}
+.top .cmd{background:#0a3b44;color:#fff;margin-top:20px}.top .cmd button{color:var(--note)}.top .cmd button:hover{background:var(--glass)}
+html:not(.js) .cmd button{display:none}html:not(.js) .cmd{padding-block:12px}
+
+.two{display:grid;gap:26px 48px}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr}.two.term2{column-gap:28px}}
+h3{font-size:18px;margin:0 0 8px}
+.term{background:#0c2229;color:#dfe9e7;border-radius:4px;padding:16px 18px;line-height:1.6;margin:0}
+.term>span{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.6em}
+.term .i4{padding-left:4ch}.term .i2{padding-left:4ch;text-indent:-2ch}.term .b{padding-left:6ch;text-indent:-2ch}
+.term i{font-style:normal;color:#8fb4ba}.term mark{background:var(--note);color:var(--noteink);padding:1px 4px;margin-left:-4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(prefers-color-scheme:dark){.term{background:#050f13}}
+
+table{border-collapse:collapse;width:100%;margin:18px 0}
+th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--rule)}
+thead th{border-bottom:2px solid var(--ink);font-size:15px}
+td code{white-space:nowrap}
+@media(max-width:719px){
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ table,tbody,tr,th,td{display:block}tr{border-bottom:1px solid var(--rule);padding:14px 0}
+ tbody th{font-size:19px;padding:0 0 4px;border:0}
+ td{border:0;padding:3px 0 3px 7.4em;position:relative}td::before{content:attr(data-l);position:absolute;left:0;color:var(--soft)}
+}
+pre{background:var(--code);border-radius:4px;padding:14px;overflow-x:auto;margin:0 0 14px;line-height:1.5}
+ul{margin:0 0 14px;padding-left:1.15em;max-width:66ch}li{margin-bottom:8px}
+footer{border-top:1px solid var(--rule);padding-block:28px 44px}footer p{margin:0;color:var(--soft)}
+footer a,.links a{display:inline-block;padding:9px 0;margin-right:18px}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+<nav aria-label="Main">
+<a class="name" href="#main"><img src="favicon.svg" width="32" height="32" alt="">Parking note</a>
+<a href="#install">Install</a><a href="#tools">Tools</a><a href="#privacy">Privacy</a><a href="https://github.com/santhoshravindran7/parking-note">GitHub</a>
+</nav>
+<div class="hero">
+<div class="say">
+<h1>Leave yourself one line before you go</h1>
+<p>When you come back to a coding session, Parking note shows you that exact line, how long you were away, and what changed in git.</p>
+<div class="cmd"><code>npm install -g parking-note</code><button type="button">Copy</button></div>
+<p style="font-size:16px;margin:0">Free, MIT, no dependencies. Needs Node 18 or newer.</p>
+</div>
+<svg class="pic" viewBox="0 0 480 400" role="img" aria-label="A yellow note tucked under a windscreen wiper. It says: next: reset the clock in the retry test.">
+<g transform="rotate(-7 240 200)">
+<path d="M112 46h270v330H112z" fill="#0a3b44" opacity=".55"/>
+<path d="M100 34h270v330H100z" style="fill:var(--note)"/>
+<g font-family='ui-monospace,"Cascadia Code","Source Code Pro",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="25.5" fill="#0c2229"><text x="124" y="92">next: reset</text><text x="124" y="134">the clock in</text><text x="124" y="176">the retry test</text></g>
+</g>
+<path d="M250 268 420 420" stroke="#071a20" stroke-width="13"/>
+<path d="M20 316 460 223" stroke="#071a20" stroke-width="20" stroke-linecap="round"/>
+<path d="M205 277 295 258" stroke="#3c5a62" stroke-width="9" stroke-linecap="round"/>
+</svg>
+</div></div></header>
+
+<main id="main" class="in">
+<section style="border:0" aria-labelledby="ex">
+<h2 id="ex">What it looks like in a terminal</h2>
+<p>You stop work on a branch in the evening. Overnight, two commits land.</p>
+<div class="two term2">
+<div><h3>Leaving</h3>
+<div class="term"><span><i>$</i> park 'next: reset the clock in the retry test'</span><span>Parked. You will see this when you come back:</span><span class="i4">next: reset the clock in the retry test</span></div></div>
+<div><h3>Coming back, 15 hours later</h3>
+<div class="term"><span><i>$</i> park</span><span>You parked this 15 hours ago on main:</span><span class="i4"><mark>next: reset the clock in the retry test</mark></span><span class="i2">2 new commits:</span><span class="b">- Return 409 on duplicate webhook</span><span class="b">- Fix rounding in cart total</span><span class="i2">2 files changed: src/cart.js, src/webhook.js</span></div></div>
+</div>
+<p style="margin-top:20px">The line is kept word for word. Nothing is summarised or rewritten. It stays until you run <code>park done</code>. Everything under it comes from git, and without git you see only the line and the time away.</p>
+<p>Use single quotes, or your shell may change the line before <code>park</code> sees it. If the line has an apostrophe, run <code>park -</code> and type it on the next line.</p>
+</section>
+
+<section id="install" aria-labelledby="in">
+<h2 id="in">Install</h2>
+<div class="two">
+<div><h3>1. Get the command</h3>
+<div class="cmd"><code>npm install -g parking-note</code><button type="button">Copy</button></div>
+<p>That is all you need for the terminal. If another <code>park</code> is in the way, <code>parking-note</code> does the same thing.</p></div>
+<div><h3>2. Add it to your coding tool</h3>
+<div class="cmd"><code>park install claude</code><button type="button">Copy</button></div>
+<div class="cmd"><code>park install codex</code><button type="button">Copy</button></div>
+<div class="cmd"><code>park install gemini</code><button type="button">Copy</button></div>
+<div class="cmd"><code>park install opencode</code><button type="button">Copy</button></div>
+<div class="cmd"><code>park install copilot</code><button type="button">Copy</button></div>
+<div class="cmd"><code>park install all</code><button type="button">Copy</button></div>
+<p>This edits the tool's own settings file and keeps a backup next to it. Add <code>--dry-run</code> to see the exact change first. <code>park uninstall claude</code> takes it out again.</p></div>
+</div>
+</section>
+
+<section id="tools" aria-labelledby="to">
+<h2 id="to">What works in each tool</h2>
+<table>
+<thead><tr><th scope="col">Tool</th><th scope="col">You type</th><th scope="col">Coming back</th><th scope="col">Good to know</th></tr></thead>
+<tbody>
+<tr><th scope="row">Claude Code</th><td data-l="You type"><code>/park your line</code></td><td data-l="Coming back">Shows by itself at start and on resume</td><td data-l="Good to know">Also shows with your first message after 30 minutes away</td></tr>
+<tr><th scope="row">Gemini CLI</th><td data-l="You type"><code>/park your line</code></td><td data-l="Coming back">Shows by itself at start</td><td data-l="Good to know">Saves nothing in a folder you chose not to trust</td></tr>
+<tr><th scope="row">OpenCode</th><td data-l="You type"><code>/park your line</code></td><td data-l="Coming back">Shows by itself at launch</td><td data-l="Good to know">Appears as a pop-up</td></tr>
+<tr><th scope="row">Codex</th><td data-l="You type"><code>park: your line</code></td><td data-l="Coming back">Shows with your first message</td><td data-l="Good to know">Trust the hooks first, when Codex asks</td></tr>
+<tr><th scope="row">Copilot CLI</th><td data-l="You type"><code>/park your line</code></td><td data-l="Coming back">Type <code>/park</code> to see it</td><td data-l="Good to know">Saves, but does not show by itself</td></tr>
+<tr><th scope="row">Cursor</th><td data-l="You type">Not in the chat</td><td data-l="Coming back">Run <code>park</code> in a terminal</td><td data-l="Good to know">Or use the MCP server below</td></tr>
+</tbody></table>
+<p>In Claude Code you will see "operation blocked by hook" above the word "Parked". That is expected: the hook saves your line and stops it before the model is called.</p>
+<p><strong>If you do not see "Parked", the line was not saved.</strong></p>
+</section>
+
+<section id="mcp" aria-labelledby="mc">
+<h2 id="mc">Or use it as an MCP server</h2>
+<div class="two">
+<div>
+<p>For tools that can start a local MCP server. It runs on your computer over stdio and can save, show and clear notes.</p>
+<p>Run <code>npm install -g parking-note</code> first. The command for your tool is then:</p>
+<div class="cmd"><code>parking-note mcp</code><button type="button">Copy</button></div>
+<p>Many tools take a settings entry like this one:</p>
+<pre tabindex="0" aria-label="Example MCP settings"><code>{
+  "mcpServers": {
+    "parking-note": {
+      "command": "parking-note",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+</div>
+<div><h3>It is not the same as the install above</h3>
+<ul><li>The AI model handles your line, so it sees it. The hooks keep the line from the model.</li><li>The note does not appear by itself. You have to ask for it.</li></ul>
+<p>If your tool is in the table and <code>park install</code> works there, use that.</p></div>
+</div>
+</section>
+
+<section id="privacy" aria-labelledby="pr">
+<div class="two">
+<div><h2 id="pr">Privacy</h2>
+<ul>
+<li>Notes are plain text files in <code>~/.parking-note</code> on your computer.</li>
+<li>No account and no tracking. The <code>park</code> command itself sends nothing anywhere.</li>
+<li>With the MCP server the model reads your line, your notes and the commit titles, file and branch names shown with them. Your coding tool sends those to the maker of that model.</li>
+<li>Do not park passwords. It refuses lines that look like one, but it can only guess.</li>
+<li>The coding tool you typed in may keep the line in its own history.</li>
+<li>If a tool does not run the hook, it treats your line as a normal message to the model. This happens in Codex until you trust the hooks, and in a Gemini CLI folder you chose not to trust.</li>
+<li>This page has no trackers and loads nothing from other sites.</li>
+</ul></div>
+<div><h2>Limits</h2>
+<ul>
+<li>Tested on Linux and macOS. The runs inside the coding tools themselves were on Linux.</li>
+<li><code>park install</code> is for Mac and Linux. On Windows it refuses.</li>
+<li>Glean, ChatGPT and claude.ai on the web are not supported. They only accept hosted servers, and this runs on your computer.</li>
+<li>When git facts are uncertain, it leaves a file out instead of guessing. It can miss changes to very large files and Git LFS files.</li>
+<li>Nobody has measured whether it saves you time.</li>
+<li>It is not the only tool like this. AI Savepoint, free for Claude Code, also keeps the line you type.</li>
+</ul></div>
+</div>
+</section>
+</main>
+<footer><div class="in"><p>Made by <a href="https://github.com/santhoshravindran7" style="margin:0;padding:0;display:inline">Santhosh Kumar Ravindran</a>. Open source under the MIT license.</p>
+<p><a href="https://github.com/santhoshravindran7/parking-note">Source on GitHub</a><a href="https://github.com/santhoshravindran7/parking-note/issues">Report a problem</a><a href="https://github.com/santhoshravindran7/parking-note/blob/main/LICENSE">License</a></p></div></footer>
+<div id="said" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
+<script>
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.cmd button');
+  if (!b) return;
+  const code = b.previousElementSibling;
+  let text = 'Copied';
+  try { await navigator.clipboard.writeText(code.textContent); }
+  catch { getSelection().selectAllChildren(code); text = 'Selected'; }
+  b.textContent = text;
+  document.getElementById('said').textContent = text + ': ' + code.textContent;
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+});
+for (const b of document.querySelectorAll('.cmd button')) b.setAttribute('aria-label', 'Copy: ' + b.previousElementSibling.textContent);
+</script>
+</body></html>

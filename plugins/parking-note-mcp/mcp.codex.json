@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "parking-note": {
+      "command": "node",
+      "args": [
+        "./app/bin/park.js",
+        "mcp"
+      ],
+      "cwd": "."
+    }
+  }
+}

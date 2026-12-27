@@ -1,0 +1,29 @@
+{
+  "name": "parking-note",
+  "version": "0.1.0",
+  "description": "Leave one line in your own words. See it again when you come back, with what changed.",
+  "author": {
+    "name": "Santhosh Kumar Ravindran",
+    "url": "https://github.com/santhoshravindran7"
+  },
+  "homepage": "https://santhoshravindran7.github.io/parking-note/",
+  "repository": "https://github.com/santhoshravindran7/parking-note",
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "context",
+    "resume",
+    "git",
+    "hooks"
+  ],
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "Parking note",
+    "shortDescription": "Type \"park: your line\" and see it when you return",
+    "longDescription": "Type \"park: your line\" before you leave. Your line shows with your first message when you return, with what changed in git. Codex asks you to trust the hooks first; until you do, the line goes to the model and is not saved.",
+    "developerName": "Santhosh Kumar Ravindran",
+    "category": "Productivity",
+    "websiteURL": "https://santhoshravindran7.github.io/parking-note/",
+    "logo": "./.claude-plugin/icon.png"
+  }
+}

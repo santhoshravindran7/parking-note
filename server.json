@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.santhoshravindran7/parking-note",
+  "title": "Parking note",
+  "description": "Save one line for yourself and read it later, with what changed in git. Local, no account.",
+  "version": "0.1.0",
+  "websiteUrl": "https://santhoshravindran7.github.io/parking-note/",
+  "repository": {
+    "url": "https://github.com/santhoshravindran7/parking-note",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/santhoshravindran7/parking-note/main/plugins/parking-note-mcp/assets/icon.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "parking-note",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

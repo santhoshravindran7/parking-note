@@ -1,0 +1,30 @@
+{
+  "description": "Gemini CLI only. Claude Code, Codex and Copilot use plugins/parking-note.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "parking-note",
+            "type": "command",
+            "command": "node \"${extensionPath}/bin/park.js\" hook gemini session-start plugin",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "name": "parking-note",
+            "type": "command",
+            "command": "node \"${extensionPath}/bin/park.js\" hook gemini prompt plugin",
+            "timeout": 10000
+          }
+        ]
+      }
+    ]
+  }
+}

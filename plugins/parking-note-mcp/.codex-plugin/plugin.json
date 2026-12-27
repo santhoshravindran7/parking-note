@@ -1,0 +1,29 @@
+{
+  "name": "parking-note-mcp",
+  "version": "0.1.0",
+  "description": "Tools for the model to save, show and clear your one-line notes. The model sees the line; it does not appear by itself.",
+  "author": {
+    "name": "Santhosh Kumar Ravindran",
+    "url": "https://github.com/santhoshravindran7"
+  },
+  "homepage": "https://santhoshravindran7.github.io/parking-note/",
+  "repository": "https://github.com/santhoshravindran7/parking-note",
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "context",
+    "resume",
+    "git",
+    "hooks"
+  ],
+  "mcpServers": "./mcp.codex.json",
+  "interface": {
+    "displayName": "Parking note (MCP)",
+    "shortDescription": "Save, show and clear one-line notes by asking",
+    "longDescription": "Tools for the model to save, show and clear your one-line notes. The model sees the line; it does not appear by itself.",
+    "developerName": "Santhosh Kumar Ravindran",
+    "category": "Productivity",
+    "websiteURL": "https://santhoshravindran7.github.io/parking-note/",
+    "logo": "./assets/icon.png"
+  }
+}
