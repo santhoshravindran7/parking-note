@@ -28,7 +28,9 @@ function run([what, ...rest], dir) {
 let r;
 try { r = run(process.argv.slice(2), process.cwd()); } catch (e) { r = { ok: false, message: `Nothing was done: ${e.message}` }; }
 // The texts speak of the MCP server's tool, and of a park command that may not be installed here.
-const text = r.message.replace(/^(Parked\. .*), or run park in a terminal:$/m, '$1:')
-  .replace(', or use the park command in their own terminal', '').replace(/\bparking_note_show\b/g, 'show');
+// Only our own words are changed: the first line of an answer to save, and refusals. Never the notes.
+const text = r.ok === false
+  ? r.message.replace(', or use the park command in their own terminal', '').replace('Call parking_note_show', 'Run show')
+  : r.message.replace(/^(Parked\. [^\n]*), or run park in a terminal:/, '$1:');
 process.stdout.write(`${text}\n`);
 process.exitCode = r.ok === false ? 1 : 0;

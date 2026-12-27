@@ -25,7 +25,7 @@ copilot plugin install parking-note@parking-note
 Two hooks, which are small commands on your own computer, run `node app/bin/park.js`:
 
 - `userPromptSubmitted` catches the command above and answers it before the model is called. Your line is not sent to the model.
-- `preToolUse` looks at a command the AI wants to run, and refuses it only while a note is on hold. It is a brake, not a lock: the AI can find ways around it. If the hook itself fails, the command goes ahead.
+- `preToolUse` looks at a command the AI wants to run, and refuses it only while a note is on hold. The refusal shows the AI the words of that note, so the model sees them then. It is a brake, not a lock: the AI can find ways around it. If the hook itself fails, the command goes ahead.
 
 The skill in `skills/park` is only there so that Copilot knows the command. The model cannot start it. If the hook did not run, for example with no `node` on your computer, the skill tells the model to say that nothing was saved. If you do not see "Parked", it was not saved.
 

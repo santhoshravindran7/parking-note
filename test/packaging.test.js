@@ -251,6 +251,11 @@ test('OpenAI: the skill in the ZIP saves, shows and clears, and refuses a passwo
   const project = path.join(w.top, 'project');
   fs.mkdirSync(project);
   const note = (args, input, cwd = project) => spawnSync(process.execPath, [path.join(top, 'skills/park/scripts/note.js'), ...args], { cwd, env: w.env, encoding: 'utf8', input });
+  // Our wording is adapted for this version; the person's words never are.
+  const tricky = 'rename parking_note_show, or use the park command in their own terminal today';
+  note(['save'], tricky);
+  assert.ok(note(['show']).stdout.includes(tricky));
+  note(['clear', 'all']);
   const line = 'it\'s "my"  $HOME `line`';
   assert.match(note(['save'], `${line}\n`).stdout, /^Parked\. It does not come back by itself: ask for your parking notes:\n/);
   const shown = note(['show']).stdout;

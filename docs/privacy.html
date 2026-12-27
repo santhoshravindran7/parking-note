@@ -48,6 +48,7 @@ code{font:.88em var(--mono)}
 <h2>What an AI model sees</h2>
 <ul>
 <li><b>In a terminal, or with the hooks:</b> your line is saved before a model is called. If a hook does not run, for example because you have not trusted it yet, your tool treats the line as an ordinary message and the model sees it.</li>
+<li><b>A note that starts with <code>hold:</code>:</b> when the AI is stopped, it is told why, so the model sees the words of that note then.</li>
 <li><b>With the MCP server or the skill:</b> the model handles your line, so it sees your words, and it sees the notes and the changes in git that it shows you. Your tool sends that to the company that runs the model, under that company's terms.</li>
 </ul>
 

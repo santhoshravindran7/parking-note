@@ -17,6 +17,8 @@ the person's exact words
 PARKING_NOTE_END
 ```
 
+A line that starts with `hold:` is saved as plain words. This version cannot stop a push or a deploy: say so when you save one.
+
 If it is refused because it looks like a password, tell the person and stop. Do not change or split the line to get it through.
 
 ## Show the notes

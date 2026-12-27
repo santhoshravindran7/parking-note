@@ -9,7 +9,7 @@
 *A drawn demo, shortened. [Put your own words on the gate](https://santhoshravindran7.github.io/parking-note/).*
 
 - **It holds your AI.** Start the line with `hold:` and your AI is stopped when it tries to push, merge, publish or deploy from that project, until you clear the note.
-- **It takes you back.** `park list` shows your loose ends from five coding tools. `park back 1` opens that exact session again.
+- **It takes you back.** `park list` shows your loose ends from five coding tools. `park back 1` opens that exact session again. This one needs the command in your terminal: [install it there too](#install).
 - **It tells you what moved.** Your line comes back word for word, with the commits and files that changed since.
 
 ```

@@ -194,6 +194,7 @@ footer a{padding:6px 0}
 <p class="tiny">Free and open source. No account, no tracking.</p>
 
 <div class="demo">
+<noscript><style>.stage,.steps4,.demo form{display:none!important}</style><img src="demo.gif" alt="" width="760" height="455" style="display:block;width:100%;height:auto"></noscript>
 <div class="stage" id="stage" aria-hidden="true">
 <div class="win" id="win"><div class="bar"><i></i><i></i><i></i><b id="where">Claude Code</b></div><div class="screen"><div class="lines" id="lines"></div></div></div>
 <div class="night" id="night"><span>Two days later</span></div>
@@ -424,7 +425,8 @@ function draw(ms) {
 let at = 0, playing = false, seen = false, last = 0;
 function tick(now) {
   if (!playing || !seen) return;
-  at += Math.min(100, now - last); last = now;
+  // The first frame can carry a time from just before last was set.
+  at += Math.min(100, Math.max(0, now - last)); last = now;
   if (at >= T.end) at = 0;
   draw(at); requestAnimationFrame(tick);
 }
@@ -441,7 +443,8 @@ all('#chapters [data-at]').forEach((b, i) => { b.onclick = () => { at = calm ? s
 function own() { words = cut($('#line').value.trim().replace(/^hold:\s*/i, '') || 'not before Ana says yes', 60); $('#slip span').textContent = words; painted = ''; }
 $('#try').onsubmit = (e) => { e.preventDefault(); own(); at = calm ? still[1] : 0; draw(at); if (!calm) run(true); $('#stage').scrollIntoView({ block: 'nearest' }); };
 own(); at = calm ? still[1] : 0; draw(at);
-if (calm) run(false); else { playing = true; new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && playing) { last = performance.now(); requestAnimationFrame(tick); } }, { threshold: 0.35 }).observe($('#stage')); }
+run(!calm);
+new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && playing) { last = performance.now(); requestAnimationFrame(tick); } }, { threshold: 0.35 }).observe($('#stage'));
 // Tabs
 const tabs = all('[role=tab]');
 // Hidden from here, so that every tool's steps can be read without JavaScript.
