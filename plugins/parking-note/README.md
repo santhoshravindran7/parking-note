@@ -14,7 +14,7 @@ To install it in Claude Code:
 /plugin install parking-note --marketplace santhoshravindran7/parking-note
 ```
 
-`done` in place of a line clears your notes here, and `list` shows notes from all projects.
+`done` in place of a line clears your notes here, `list` shows notes from all projects, and `back` gives you the command that opens the session a note was left in. A line that starts with `hold:` also stops the AI from pushing, merging, publishing or deploying from this project until you clear it. It is a brake, not a lock: the main README has its limits.
 
 It works through hooks: small commands on your own computer that run `node app/bin/park.js`. The hook stops the line before the model is called. If the tool does not run the hook (Codex until you trust it, or no `node` on your computer), the line goes to the model and is not saved. If you do not see "Parked", it was not saved.
 

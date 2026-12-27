@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parking note: leave one line, see it when you come back</title>
-<meta name="description" content="Type one line before you leave a coding session. When you come back, see that exact line and what changed in git. Free, open source, for Claude Code, Codex, Gemini CLI, OpenCode, Copilot CLI and your terminal.">
+<title>Parking note: pick up any AI coding session where you left off</title>
+<meta name="description" content="Leave one line before you walk away. Come back to your words, what changed in git, and the exact AI session. Free and open source, for Claude Code, Codex, Gemini CLI, OpenCode and Copilot CLI.">
 <link rel="canonical" href="https://santhoshravindran7.github.io/parking-note/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Parking note">
-<meta property="og:title" content="Parking note: leave one line, see it when you come back">
-<meta property="og:description" content="Your own words, how long you were away, and what changed in git. For the terminal and your coding tool. Free, MIT.">
+<meta property="og:title" content="Parking note: pick up any AI coding session where you left off">
+<meta property="og:description" content="Your words, what changed, and the exact session, across Claude Code, Codex, Gemini CLI, OpenCode and Copilot CLI. Free, MIT.">
 <meta property="og:url" content="https://santhoshravindran7.github.io/parking-note/">
 <meta property="og:image" content="https://santhoshravindran7.github.io/parking-note/social.png">
 <meta property="og:image:width" content="1200">
@@ -90,6 +90,10 @@ h3{font-size:1.22rem;line-height:1.3;letter-spacing:-.015em;font-weight:680}
 .facts{margin-top:58px;display:grid;grid-template-columns:repeat(3,1fr);gap:38px}
 .facts p,.steps p{color:var(--soft);margin-top:8px}
 
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:48px}
+.three>*{min-width:0}.three pre{background:var(--term);color:#dbe6e6;border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;min-height:250px;font-size:.76rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.three p{color:var(--soft)}
+.wide{overflow-x:auto;margin-top:34px}.cmp{min-width:0}.cmp thead th{color:var(--soft);font-size:.95rem}.cmp th,.cmp td{padding-right:18px}.cmp td:last-child,.cmp thead th:last-child{color:var(--text);font-weight:650}
 .queue{margin-top:58px;padding-top:38px;border-top:1px solid var(--line)}
 .steps{margin-top:52px;border-top:1px solid var(--line)}
 .steps li{display:grid;grid-template-columns:300px 1fr;gap:40px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -138,11 +142,12 @@ footer p{margin-right:auto}
 footer a{padding:6px 0}
 @media(max-width:820px){
  .why,.honest,.join .in,.panel{grid-template-columns:1fr;gap:40px}.panel{gap:28px}
- .facts{grid-template-columns:1fr;gap:26px}.steps li{grid-template-columns:1fr;gap:16px}
+ .facts,.three{grid-template-columns:1fr;gap:26px}.three pre{min-height:0}.steps li{grid-template-columns:1fr;gap:16px}
  section.s{padding:68px 0}nav a.opt{display:none}
 }
 @media(max-width:520px){body{font-size:16px}nav a{padding:10px 8px}.demo .btn{width:100%;justify-content:center}.stick{width:290px;font-size:1.8rem}
- table,tbody,tr,th,td{display:block}thead{display:none}th{border:0;padding:14px 0 0}td{padding:2px 0 14px}}
+ table:not(.cmp),table:not(.cmp) :is(tbody,tr,th,td){display:block}table:not(.cmp) thead{display:none}table:not(.cmp) th{border:0;padding:14px 0 0}table:not(.cmp) td{padding:2px 0 14px}
+ .cmp{min-width:600px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -150,7 +155,7 @@ footer a{padding:6px 0}
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="in">
 <a class="brand" href="#top"><img src="favicon.svg" alt="">Parking note</a>
-<nav aria-label="Main"><a class="opt" href="#why">Why</a><a class="opt" href="#how">How it works</a><a href="#install">Install</a><a class="opt" href="#contribute">Contribute</a><a href="https://github.com/santhoshravindran7/parking-note">GitHub</a></nav>
+<nav aria-label="Main"><a class="opt" href="#different">Why</a><a class="opt" href="#how">How it works</a><a href="#install">Install</a><a class="opt" href="#contribute">Contribute</a><a href="https://github.com/santhoshravindran7/parking-note">GitHub</a></nav>
 <button id="theme" type="button" aria-label="Switch between light and dark"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </div></header>
 
@@ -163,8 +168,8 @@ footer a{padding:6px 0}
 <g class="eye"><ellipse cx="98" cy="107" rx="7" ry="9" fill="#142024"/><circle cx="100.500" cy="103.500" r="2.300" fill="#fff"/></g><g class="eye"><ellipse cx="132" cy="107" rx="7" ry="9" fill="#142024"/><circle cx="134.500" cy="103.500" r="2.300" fill="#fff"/></g></g></g>
 <g class="wiper" fill="none" stroke-linecap="round"><path d="M14 190 116 142" stroke="#5d7178" stroke-width="7"/><path d="M26 160 214 120" stroke="#5d7178" stroke-width="13"/><path d="M26 160 214 120" stroke="#1d2a2f" stroke-width="8"/><circle cx="14" cy="190" r="8" fill="#5d7178"/></g>
 </svg>
-<h1>Leave a note for the <em>you</em> who comes back</h1>
-<p class="lede">Before you walk away from a coding session, type one line. When you return, Parking note shows you that exact line and what changed in git while you were gone.</p>
+<h1>Pick up right where <em>you</em> left off</h1>
+<p class="lede">Leave one line before you walk away from an AI coding session. Later, <code>park back</code> opens that exact session again, with your words and what changed. Start the line with <code>hold:</code> and your AI is stopped from pushing until you say so.</p>
 <div class="cta"><a class="btn main" href="#install">Install it</a><a class="btn" href="#how">How it works</a></div>
 <p class="tiny">Free and open source. No account, no tracking.</p>
 
@@ -185,10 +190,46 @@ footer a{padding:6px 0}
 <div class="facts">
 <div><h3>Your exact words</h3><p>Nothing is summarised or rewritten. The line you typed is the line you get back.</p></div>
 <div><h3>Plain facts from git</h3><p>New commits, changed files and a switched branch since you left. When it can't be sure, it leaves a file out.</p></div>
-<div><h3>Kept from the model</h3><p>In your coding tool, a hook saves the line before the AI is called. It's a note to you, not a prompt.</p></div>
+<div><h3>Kept from the model</h3><p>In your coding tool, a hook saves the line before the AI is called. It's a note to you, not a prompt. Only a <code>hold:</code> note is shown to the AI, when it's stopped.</p></div>
 </div>
-<div class="queue"><h3>Isn't that what queued messages are for?</h3>
-<p class="sub">No. A queued message tells the AI what to do next, and it runs once the current step or task ends. A parking note tells <em>you</em> where you left off, whenever you come back. If you already know the next instruction, queue it. If the next step is your own decision, park it.</p></div>
+</div></section>
+
+<section class="s" id="different"><div class="in">
+<h2>Why not just use a notes app?</h2>
+<p class="sub">A notes app keeps your words. It doesn't know which of your AI sessions they belong to, and your AI can't see them, let alone obey them. This note is tied to the work.</p>
+<div class="three">
+<div><h3>It takes you back</h3><pre>$ park list
+1. ~/shop · 3 hours ago · Claude Code
+     <span class="hl">check the total when tax is 0</span>
+   2 new commits since
+
+2. ~/website · 1 day ago · Codex
+     <span class="hl">try the smaller font</span>
+
+$ park back 1
+Opening your Claude Code session</pre><p>One list of loose ends across five tools, in your words instead of made-up titles. Pick a number and you're in that conversation again.</p></div>
+<div><h3>It holds your AI</h3><pre>&gt; /park hold: not before Ana says yes
+
+  AI: git push
+  <span class="hl">On hold by the person's parking
+  note: "not before Ana says yes"</span>
+
+&gt; /park done</pre><p>A rule in a memory file is advice, and the AI can miss it. A hold stops the command when the AI tries to push, merge, publish or deploy, until you clear the note.</p></div>
+<div><h3>It tells you what moved</h3><pre>You parked this 3 hours ago on main:
+    <span class="hl">check the total when tax is 0</span>
+  2 new commits:
+    - Add tax table for 2027
+    - Fix rounding in cart total
+  2 files changed</pre><p>The note comes up by itself in most tools when you return, compared with git as it is now.</p></div>
+</div>
+<div class="wide"><table class="cmp"><thead><tr><th></th><th scope="col">Notes app</th><th scope="col">Session list</th><th scope="col">AI memory file</th><th scope="col">Parking note</th></tr></thead><tbody>
+<tr><th scope="row">Your own words</th><td>Yes</td><td>Only if you name it</td><td>Yes, for the AI</td><td>Yes</td></tr>
+<tr><th scope="row">Opens the right session</th><td>No</td><td>Yes, in its own tool</td><td>No</td><td>Yes, in five tools</td></tr>
+<tr><th scope="row">Shows what changed since</th><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Can stop the AI</th><td>No</td><td>No</td><td>Asks it to</td><td>Yes, with <code>hold:</code></td></tr>
+</tbody></table></div>
+<div class="queue"><h3>And queued messages?</h3>
+<p class="sub">A queued message tells the AI what to do next, and it runs once the current step or task ends. A parking note tells <em>you</em> where you left off, whenever you come back. If you already know the next instruction, queue it. If the next step is your own decision, park it.</p></div>
 </div></section>
 
 <section class="s" id="how"><div class="in">
@@ -198,7 +239,7 @@ footer a{padding:6px 0}
 <li><div><h3>You leave one line</h3><p>In Claude Code, for example, type <code>/parking-note:park</code> and your line.</p></div><pre>/parking-note:park don't merge yet: check the total when tax is 0</pre></li>
 <li><div><h3>The hook catches it</h3><p>It stops the message before the model sees it, and saves your line with the current commit and branch in a plain text file on your computer.</p></div><pre>Parked. You will see this when you come back:
     <span class="hl">don't merge yet: check the total when tax is 0</span></pre></li>
-<li><div><h3>You come back</h3><p>Start or resume a session in that project. The note appears, compared with git as it is now. It stays until you clear it with <code>/parking-note:park done</code>.</p></div><pre>You parked this 15 hours ago on main:
+<li><div><h3>You come back</h3><p>Start or resume a session in that project. The note appears, compared with git as it is now. It stays until you clear it with <code>/parking-note:park done</code>. Closed the session? <code>/parking-note:park back</code> gives you the command that opens it again.</p></div><pre>You parked this 15 hours ago on main:
     <span class="hl">don't merge yet: check the total when tax is 0</span>
   2 new commits:
     - Add tax table for 2027
@@ -229,14 +270,15 @@ footer a{padding:6px 0}
 <dl class="use"><dt>To leave a note</dt><dd><code>park 'your line'</code></dd><dt>When you come back</dt><dd>Run <code>park</code> in the project.</dd></dl></div>
 <p class="sub"><strong>If you don't see "Parked", the line wasn't saved.</strong> Claude Code also says "operation blocked by hook". That's expected: it means the line stopped before the model.</p>
 
-<h2 style="margin-top:84px">Five commands, that's all</h2>
-<p class="sub">These run in a terminal, after the steps in the Terminal tab. The plugins don't add them there, but <code>done</code> and <code>list</code> also work after the command in your coding tool.</p>
+<h2 style="margin-top:84px">Six commands, that's all</h2>
+<p class="sub">These run in a terminal, after the steps in the Terminal tab. The plugins don't add them there, but <code>done</code>, <code>list</code> and <code>back</code> also work after the command in your coding tool. There, <code>back</code> gives you the line to paste in a terminal.</p>
 <table><thead class="vh"><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
 <tr><th scope="row"><code>park 'your line'</code></th><td>Save a note for this project. Single quotes stop your shell from changing it.</td></tr>
 <tr><th scope="row"><code>park -</code></th><td>Type the line next, then Enter and Ctrl-D. Best when it has an apostrophe.</td></tr>
 <tr><th scope="row"><code>park</code></th><td>Show open notes and what changed since.</td></tr>
 <tr><th scope="row"><code>park done</code></th><td>Clear the notes here. <code>park done 2</code> clears one.</td></tr>
-<tr><th scope="row"><code>park list</code></th><td>Show notes in all your projects.</td></tr>
+<tr><th scope="row"><code>park list</code></th><td>Show notes in all your projects, newest first, with a number.</td></tr>
+<tr><th scope="row"><code>park back 2</code></th><td>Open the AI session that note was left in. Without a number: the newest one here.</td></tr>
 </tbody></table>
 </div></section>
 
@@ -250,6 +292,8 @@ footer a{padding:6px 0}
 <li>The coding tool you typed in may keep the line in its own history.</li>
 </ul></div>
 <div><h3>The limits</h3><ul>
+<li><code>hold:</code> is a brake, not a lock. It reads the command your AI wants to run, so a script that pushes inside can get past it. It doesn't stop you, Cursor, or another copy of the project.</li>
+<li><code>park back</code> needs a note that was left inside one of the five tools. The tool must still have the session, and options you started it with aren't kept.</li>
 <li>It isn't tested on Windows, and <code>park install</code> refuses there.</li>
 <li>ChatGPT, claude.ai and Glean only take servers hosted online, so they aren't supported.</li>
 <li>Nobody has measured whether it saves you time.</li>

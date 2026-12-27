@@ -1,5 +1,5 @@
 {
   "name": "parking-note",
   "version": "0.2.0",
-  "description": "Leave one line in your own words. See it again when you come back, with what changed."
+  "description": "Pick up any AI coding session where you left off: your own line, what changed in git, and the exact session."
 }

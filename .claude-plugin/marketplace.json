@@ -8,7 +8,7 @@
     {
       "name": "parking-note",
       "source": "./plugins/parking-note",
-      "description": "Leave one line in your own words. See it again when you come back, with what changed."
+      "description": "Pick up any AI coding session where you left off: your own line, what changed in git, and the exact session."
     },
     {
       "name": "parking-note-mcp",
