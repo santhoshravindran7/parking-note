@@ -1,0 +1,21 @@
+{
+  "name": "parking-note",
+  "owner": {
+    "name": "Santhosh Kumar Ravindran"
+  },
+  "metadata": {
+    "description": "Parking note, by its author"
+  },
+  "plugins": [
+    {
+      "name": "parking-note",
+      "source": "./plugins/parking-note-copilot",
+      "description": "Type /parking-note:park and one line in your own words. Type it again without a line when you come back to see it, with what changed."
+    },
+    {
+      "name": "parking-note-mcp",
+      "source": "./plugins/parking-note-mcp",
+      "description": "Tools for the model to save, show and clear your one-line notes. The model sees the line; it does not appear by itself."
+    }
+  ]
+}

@@ -32,8 +32,10 @@ Set `PARKING_NOTE_HOME` to a scratch folder while you try things, so that your o
 | `opencode.mjs` | npm entry point, for OpenCode. Written by `scripts/sync.js` |
 | `gemini-extension.json`, `hooks/hooks.json`, `commands/park.toml` | The Gemini CLI extension. Gemini wants these at the top of the repository |
 | `plugins/parking-note/` | The hook plugin for Claude Code, Codex and Copilot CLI. `app/` is a copy, written by `scripts/sync.js` |
+| `plugins/parking-note-copilot/` | The hook plugin again, laid out as Agent Plugins 1.0.0, which Copilot's directory asks for. Only `plugin.json` and `README.md` are written by hand; `scripts/sync.js` writes the rest. The Copilot files in `plugins/parking-note/` stay for people who installed that folder directly |
+| `packaging/openai/` | What goes to OpenAI's plugin directory: one skill, no hooks. `node scripts/zip-openai.js` adds the code it runs and writes the ZIP to `dist/` |
 | `plugins/parking-note-mcp/` | The MCP plugin for Claude Code, Codex, Copilot CLI and Cursor. `app/` is a copy too. Codex and Cursor have their own `mcp.*.json`, because Codex does not fill in the plugin's path and Cursor was not tried |
-| `.claude-plugin/`, `.agents/plugins/`, `.cursor-plugin/` | Marketplace lists. Copilot CLI reads the Claude one |
+| `.claude-plugin/`, `.agents/plugins/`, `.cursor-plugin/`, `.github/plugin/` | Marketplace lists, for Claude Code, Codex, Cursor and Copilot CLI |
 | `server.json` | The MCP Registry entry |
 
 Claude Code, Codex and Gemini CLI all look for a file called `hooks/hooks.json`, each in its own format. That is why the one at the top is for Gemini only, and why the plugin folder has `hooks/claude.json`, `hooks/codex.json` and `hooks/copilot.json` and no `hooks/hooks.json`.

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy: Parking note</title>
+<meta name="description" content="What Parking note stores, where, and what it sends: nothing.">
+<link rel="canonical" href="https://santhoshravindran7.github.io/parking-note/privacy.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:JBMono;src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#0b1113;--panel:#11191c;--panel2:#172226;--line:#26343a;--text:#f2f5f4;--soft:#a3b2b6;--accent:#ffd94f;--on-accent:#1a1500;--paper:#ffe37d;--ink:#142024;--paint:#ffffff17;--good:#7fd6a4;--term:#070c0e;
+--mono:JBMono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Bricolage,system-ui,-apple-system,"Segoe UI",sans-serif;--hand:Caveat,"Bradley Hand",cursive}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f6f6;--panel:#fff;--panel2:#e8eeee;--line:#cfdadb;--text:#10191c;--soft:#4c5f64;--accent:#10616d;--on-accent:#fff;--paint:#10616d26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans)}
+main{width:min(680px,100% - 40px);margin:0 auto;padding:48px 0 72px}
+h1{font-size:2.3rem;line-height:1.1;letter-spacing:-.03em;margin:28px 0 8px}
+h2{font-size:1.25rem;margin:34px 0 6px}
+p,ul{margin:0 0 12px}ul{padding-left:1.2em}li{margin-bottom:6px}
+a{color:inherit;text-underline-offset:.2em}
+code{font:.88em var(--mono)}
+.soft{color:var(--soft)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<a href="./">Parking note</a>
+<h1>Privacy</h1>
+<p class="soft">Last changed on 27 December 2026.</p>
+<p>Parking note is a program that runs on your own computer. There is no account, and its author receives nothing from it: no notes, no usage numbers, no error reports.</p>
+
+<h2>What it stores</h2>
+<p>Plain text files in the folder <code>.parking-note</code> in your home folder. For each note:</p>
+<ul>
+<li>your line, and when you wrote it</li>
+<li>the folder of the project, the git branch and commit it was on, and the names of files with uncommitted changes, each with a checksum (not their contents)</li>
+<li>the coding tool you used, and the id of that session, so that you can open it again</li>
+</ul>
+<p>It also keeps empty files that record when a session was last active, and clears out the ones older than 14 days. The files are not encrypted, so do not park passwords.</p>
+
+<h2>What it sends</h2>
+<p>Nothing. <code>park</code> makes no network calls.</p>
+
+<h2>What an AI model sees</h2>
+<ul>
+<li><b>In a terminal, or with the hooks:</b> your line is saved before a model is called. If a hook does not run, for example because you have not trusted it yet, your tool treats the line as an ordinary message and the model sees it.</li>
+<li><b>With the MCP server or the skill:</b> the model handles your line, so it sees your words, and it sees the notes and the changes in git that it shows you. Your tool sends that to the company that runs the model, under that company's terms.</li>
+</ul>
+
+<h2>How long, and how to delete</h2>
+<p>A note stays until you clear it, with <code>park done</code> or by asking your tool. To remove everything, delete the folder <code>.parking-note</code>.</p>
+
+<h2>This website</h2>
+<p>It sets no cookies and has no analytics. If you change the colours, your browser remembers that choice. GitHub Pages hosts it, and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> may log your IP address.</p>
+
+<h2>Questions</h2>
+<p>Ask in the <a href="https://github.com/santhoshravindran7/parking-note/issues">issues on GitHub</a>. They are public.</p>
+</main>
+</body>
+</html>

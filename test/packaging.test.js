@@ -10,6 +10,8 @@ const { spawnSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const HOOKS = 'plugins/parking-note';
 const MCP = 'plugins/parking-note-mcp';
+const COPILOT_PLUGIN = 'plugins/parking-note-copilot';
+const OPENAI = 'packaging/openai';
 const at = (f) => path.join(ROOT, f);
 const text = (f) => fs.readFileSync(at(f), 'utf8');
 const json = (f) => JSON.parse(text(f));
@@ -73,11 +75,13 @@ const hookFiles = {
   claude: [`${HOOKS}/hooks/claude.json`, HOOKS],
   codex: [`${HOOKS}/hooks/codex.json`, HOOKS],
   copilot: [`${HOOKS}/hooks/copilot.json`, HOOKS],
+  'copilot, own folder': [`${COPILOT_PLUGIN}/com.github.copilot/hooks/hooks.json`, COPILOT_PLUGIN],
   gemini: ['hooks/hooks.json', '.'],
 };
 
 test('each hook file calls its own tool, as a plugin, through a file that is there', () => {
-  for (const [tool, [f, dir]] of Object.entries(hookFiles)) {
+  for (const [key, [f, dir]] of Object.entries(hookFiles)) {
+    const [tool] = key.split(',');
     const handlers = Object.values(json(f).hooks).flat().flatMap((g) => g.hooks || [g]);
     assert.ok(handlers.length, f);
     for (const h of handlers) {
@@ -137,7 +141,7 @@ test('workflows pin every action to a commit and hold no secrets', () => {
 });
 
 test('links between the documents lead somewhere', () => {
-  for (const f of ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/mcp.md', `${HOOKS}/README.md`, `${MCP}/README.md`]) {
+  for (const f of ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/mcp.md', `${HOOKS}/README.md`, `${MCP}/README.md`, `${COPILOT_PLUGIN}/README.md`, `${OPENAI}/README.md`]) {
     for (const [, to] of text(f).matchAll(/(?:\]\(|src=")(?!https?:|#)([^)"#]+)/g)) assert.ok(fs.existsSync(path.join(path.dirname(at(f)), to)), `${f}: ${to}`);
   }
   const link = /https:\/\/cursor\.com\/en\/install-mcp\?name=parking-note&config=([^)\s]+)/.exec(text('README.md'))[1];
@@ -156,6 +160,110 @@ function world(t) {
     count: () => { try { return fs.readdirSync(env.PARKING_NOTE_HOME).filter((f) => f.endsWith('.json')).flatMap((f) => JSON.parse(fs.readFileSync(path.join(env.PARKING_NOTE_HOME, f), 'utf8')).notes).length; } catch { return 0; } },
   };
 }
+
+const tree = (dir) => fs.readdirSync(at(dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? tree(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+const AGENT_PLUGIN = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
+const AGENT_FIELDS = ['$schema', 'name', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords', 'extensions'];
+
+test('Copilot and OpenAI: the manifest follows Agent Plugins 1.0.0 and carries the version', () => {
+  for (const dir of [COPILOT_PLUGIN, OPENAI]) {
+    const m = json(`${dir}/plugin.json`);
+    assert.strictEqual(m.$schema, AGENT_PLUGIN);
+    assert.deepStrictEqual(Object.keys(m).filter((k) => !AGENT_FIELDS.includes(k)), []);
+    assert.deepStrictEqual([m.name, m.version, m.homepage, m.license], ['parking-note', pkg.version, pkg.homepage, 'MIT']);
+    assert.deepStrictEqual(Object.keys(m.author).filter((k) => !['name', 'url'].includes(k)), []);
+    assert.ok(m.description.length <= 500 && m.keywords.length <= 10 && m.keywords.every((k) => /^[a-z0-9-]{1,30}$/.test(k)));
+    for (const s of fs.readdirSync(at(`${dir}/skills`))) assert.match(text(`${dir}/skills/${s}/SKILL.md`), new RegExp(`^---\\nname: ${s}\\ndescription: .{1,1024}\\n`));
+  }
+});
+
+test('Copilot: its marketplace gives the same plugin name from the new folder, and the old folder still works', () => {
+  const list = json('.github/plugin/marketplace.json');
+  // Copilot reads this list before the Claude one. The same names keep installed plugins updating.
+  assert.strictEqual(list.name, json('.claude-plugin/marketplace.json').name);
+  assert.deepStrictEqual(list.plugins.map((p) => [p.name, p.source]), [['parking-note', `./${COPILOT_PLUGIN}`], ['parking-note-mcp', `./${MCP}`]]);
+  assert.strictEqual(json(`${HOOKS}/.plugin/plugin.json`).name, 'parking-note');
+  assert.deepStrictEqual(json(`${COPILOT_PLUGIN}/com.github.copilot/hooks/hooks.json`), json(`${HOOKS}/hooks/copilot.json`));
+  // Places that Claude Code and Codex would read, and an MCP server nobody asked for.
+  assert.deepStrictEqual(fs.readdirSync(at(COPILOT_PLUGIN)).sort(), ['LICENSE', 'README.md', 'app', 'com.github.copilot', 'plugin.json', 'skills']);
+});
+
+test('Copilot: the hold lets commands through when the hook itself fails', posix, () => {
+  const [{ bash, command }] = json(`${COPILOT_PLUGIN}/com.github.copilot/hooks/hooks.json`).hooks.preToolUse;
+  assert.strictEqual(command, undefined);
+  const r = spawnSync('bash', ['-c', bash], { env: { ...process.env, PLUGIN_ROOT: '/gone' }, input: '{}', encoding: 'utf8' });
+  assert.deepStrictEqual([r.status, r.stdout], [0, '']);
+});
+
+test('Copilot: the new folder saves without a model, and holds', posix, (t) => {
+  const w = world(t);
+  const hook = (event, input) => w.run(`${COPILOT_PLUGIN}/app/bin/park.js`, ['hook', 'copilot', event, 'plugin'], input).stdout;
+  const held = JSON.parse(hook('prompt', { prompt: COPILOT('/parking-note:park').replace("it's a line", 'hold: wait') }));
+  assert.strictEqual(held.decision, 'block');
+  assert.match(held.reason, /On hold/);
+  assert.strictEqual(JSON.parse(hook('hold', { toolName: 'bash', toolArgs: JSON.stringify({ command: 'git push' }) })).permissionDecision, 'deny');
+  assert.strictEqual(hook('hold', { toolName: 'bash', toolArgs: JSON.stringify({ command: 'git status' }) }), '');
+});
+
+test('each plugin folder stays inside the limits of the directories', () => {
+  for (const dir of [HOOKS, MCP, COPILOT_PLUGIN]) {
+    const files = tree(dir);
+    assert.ok(files.length <= 512, dir);
+    for (const f of files) assert.ok(fs.lstatSync(at(f)).isFile() && (/\.png$/.test(f) || fs.statSync(at(f)).size < 256 * 1024), f);
+    const words = text(`${dir}/README.md`).replace(/```[^]*?```/g, '').split(/\s+/).filter((x) => /\w/.test(x));
+    assert.ok(words.length >= 40, dir);
+    assert.ok(files.includes(`${dir}/LICENSE`), dir);
+  }
+});
+
+test('OpenAI: the listing is honest and short enough, and the ZIP has no hooks or MCP server', () => {
+  const o = json(`${OPENAI}/plugin.json`).extensions['com.openai'];
+  assert.strictEqual(o.requires_local_executor, true);
+  assert.ok(o.interface.displayName.length <= 30 && o.interface.shortDescription.length <= 30 && o.interface.longDescription.length <= 4000);
+  assert.match(o.interface.longDescription, /The model handles your line/);
+  assert.match(o.interface.longDescription, /This version does none of those three/);
+  const page = path.basename(new URL(o.interface.privacyPolicyURL).pathname);
+  assert.ok(fs.existsSync(at(`docs/${page}`)));
+  const files = require('../scripts/zip-openai.js').contents();
+  for (const f of ['plugin.json', 'README.md', 'LICENSE', o.interface.logo.slice(2), 'skills/park/SKILL.md', 'skills/park/scripts/note.js']) assert.ok(files.has(f), f);
+  assert.deepStrictEqual([...files.keys()].filter((f) => /hook|mcp|install|\.app\.json/.test(f)), []);
+});
+
+test('OpenAI: the skill in the ZIP saves, shows and clears, and refuses a password', (t) => {
+  const w = world(t);
+  const { contents, zip } = require('../scripts/zip-openai.js');
+  const files = contents();
+  // Read the ZIP back the way an unpacker does, from its index at the end.
+  const z = zip(files);
+  const end = z.length - 22;
+  let at2 = z.readUInt32LE(end + 16);
+  const top = path.join(w.top, 'plugin');
+  for (let i = 0; i < z.readUInt16LE(end + 10); i++) {
+    const [size, full, len, from] = [z.readUInt32LE(at2 + 20), z.readUInt32LE(at2 + 24), z.readUInt16LE(at2 + 28), z.readUInt32LE(at2 + 42)];
+    const name = z.toString('utf8', at2 + 46, at2 + 46 + len);
+    const data = require('zlib').inflateRawSync(z.subarray(from + 30 + len, from + 30 + len + size));
+    assert.ok(data.length === full && data.equals(files.get(name)), name);
+    fs.mkdirSync(path.dirname(path.join(top, name)), { recursive: true });
+    fs.writeFileSync(path.join(top, name), data);
+    at2 += 46 + len;
+  }
+  assert.strictEqual(at2, end);
+  const project = path.join(w.top, 'project');
+  fs.mkdirSync(project);
+  const note = (args, input, cwd = project) => spawnSync(process.execPath, [path.join(top, 'skills/park/scripts/note.js'), ...args], { cwd, env: w.env, encoding: 'utf8', input });
+  const line = 'it\'s "my"  $HOME `line`';
+  assert.match(note(['save'], `${line}\n`).stdout, /^Parked\. It does not come back by itself: ask for your parking notes:\n/);
+  const shown = note(['show']).stdout;
+  assert.ok(shown.includes(line), shown);
+  const secret = note(['save'], `ghp_${'a1B2'.repeat(9)}`);
+  assert.strictEqual(secret.status, 1);
+  assert.doesNotMatch(secret.stdout, /anyway|terminal/);
+  assert.match(note(['save'], 'x', w.top).stdout, /not a project folder/);
+  assert.match(note(['save'], 'x', path.join(top, 'skills')).stdout, /not a project folder/);
+  assert.strictEqual(w.count(), 1);
+  assert.match(note(['clear', /1-[0-9a-f]{6}/.exec(shown)[0]]).stdout, /Cleared 1 note/);
+  assert.strictEqual(w.count(), 0);
+});
 
 const COPILOT = (command) => `The user explicitly invoked the "${command}" skill. Follow its instructions now.\n\n<skill-context name="park">\nBase directory for this skill: /x\n\n<!-- parking-note:managed-file -->\nThe hook did not run.\n\n\nARGUMENTS: it's a line\n</skill-context>`;
 const typed = {
