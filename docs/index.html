@@ -90,6 +90,7 @@ h3{font-size:1.22rem;line-height:1.3;letter-spacing:-.015em;font-weight:680}
 .facts{margin-top:58px;display:grid;grid-template-columns:repeat(3,1fr);gap:38px}
 .facts p,.steps p{color:var(--soft);margin-top:8px}
 
+.queue{margin-top:58px;padding-top:38px;border-top:1px solid var(--line)}
 .steps{margin-top:52px;border-top:1px solid var(--line)}
 .steps li{display:grid;grid-template-columns:300px 1fr;gap:40px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
 .steps pre,.code{background:var(--term);color:#dbe6e6;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.7}
@@ -186,6 +187,8 @@ footer a{padding:6px 0}
 <div><h3>Plain facts from git</h3><p>New commits, changed files and a switched branch since you left. When it can't be sure, it leaves a file out.</p></div>
 <div><h3>Kept from the model</h3><p>In your coding tool, a hook saves the line before the AI is called. It's a note to you, not a prompt.</p></div>
 </div>
+<div class="queue"><h3>Isn't that what queued messages are for?</h3>
+<p class="sub">No. A queued message tells the AI what to do next, and it runs once the current step or task ends. A parking note tells <em>you</em> where you left off, whenever you come back. If you already know the next instruction, queue it. If the next step is your own decision, park it.</p></div>
 </div></section>
 
 <section class="s" id="how"><div class="in">

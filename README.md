@@ -24,6 +24,8 @@ Later, in a new session:
 
 It is a small command, `park`, and it works inside Claude Code, Codex, Gemini CLI, OpenCode and Copilot CLI. Free, MIT licence, no account, no tracking, no dependencies. [Website](https://santhoshravindran7.github.io/parking-note/)
 
+**Isn't that what queued messages are for?** No. A queued message tells the AI what to do next, and it runs once the current step or task ends. A parking note tells you where you left off, whenever you come back. If you already know the next instruction, queue it. If the next step is your own decision, park it.
+
 ## Install
 
 You need Node 18 or newer. Tested on Linux and macOS. The runs inside the coding tools themselves were on Linux.
