@@ -4,44 +4,19 @@
 
 **Pick up any AI coding session where you left off.** Leave one line in your own words. Come back to that line, what changed in git, and the exact session.
 
-```
-❯ /park don't merge yet: check "total" when $tax is 0
+![A person parks the note "hold: not before Ana says yes". The AI tries git push and a gate comes down. Two days later, park back 1 opens the same session, the note is cleared, and the push goes through.](https://santhoshravindran7.github.io/parking-note/demo.gif)
 
-  Parked. You will see this when you come back:
-      don't merge yet: check "total" when $tax is 0
-```
+*A drawn demo, shortened. [Put your own words on the gate](https://santhoshravindran7.github.io/parking-note/).*
 
-Later, in a new session:
-
-```
-  You parked this 3 hours ago on main:
-      don't merge yet: check "total" when $tax is 0
-    2 new commits:
-      - Add tax table for 2027
-      - Fix rounding in cart total
-    2 files changed: src/cart.js, src/login.js
-```
-
-Closed everything? See your loose ends across all your tools, and go back into one:
+- **It holds your AI.** Start the line with `hold:` and your AI is stopped when it tries to push, merge, publish or deploy from that project, until you clear the note.
+- **It takes you back.** `park list` shows your loose ends from five coding tools. `park back 1` opens that exact session again.
+- **It tells you what moved.** Your line comes back word for word, with the commits and files that changed since.
 
 ```
-$ park list
-1. ~/shop · 3 hours ago · Claude Code
-     don't merge yet: check "total" when $tax is 0
-   2 new commits since, 2 files changed
-
-2. ~/website · 1 day ago (2026-12-26 18:20) · Codex
-     try the smaller font, then ask Sam
-
-$ park back 1
-Opening your Claude Code session in ~/shop
+/plugin install parking-note --marketplace santhoshravindran7/parking-note     in Claude Code
 ```
 
-And when it must not go out without you, start the line with `hold:`. Your AI is then stopped when it tries to push, merge, publish or deploy from that project, until you clear the note:
-
-```
-❯ /park hold: not before Ana says yes
-```
+[Codex, Gemini CLI, Copilot CLI, OpenCode, Cursor and the terminal](#install) are further down.
 
 It is a small command, `park`, and it works inside Claude Code, Codex, Gemini CLI, OpenCode and Copilot CLI. Free, MIT licence, no account, no tracking, no dependencies. [Website](https://santhoshravindran7.github.io/parking-note/)
 

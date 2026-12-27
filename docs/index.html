@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://santhoshravindran7.github.io/parking-note/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A yellow note tucked under a windscreen wiper, next to the name Parking note.">
+<meta property="og:image:alt" content="A striped gate with a yellow note, not before Ana says yes, comes down in front of an AI that tries to push.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1113">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -63,7 +63,7 @@ nav a:hover{color:var(--text)}
 @keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
 h1{position:relative;font-size:clamp(2.65rem,7.4vw,5rem);line-height:1;letter-spacing:-.032em;font-weight:700;margin-top:22px;text-wrap:balance}
 h1 em{font:700 1.24em/.7 var(--hand);letter-spacing:-.01em;color:var(--accent);padding-right:.04em}
-.lede{max-width:35em;margin:24px auto 0;color:var(--soft);font-size:clamp(1.06rem,2vw,1.2rem);text-wrap:balance}
+.lede code{white-space:nowrap}.lede{max-width:35em;margin:24px auto 0;color:var(--soft);font-size:clamp(1.06rem,2vw,1.2rem);text-wrap:balance}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:10px;border:1px solid var(--line);font-weight:650;text-decoration:none;background:none;cursor:pointer}
 .btn:hover{border-color:var(--soft)}
@@ -72,10 +72,29 @@ h1 em{font:700 1.24em/.7 var(--hand);letter-spacing:-.01em;color:var(--accent);p
 .tiny{margin-top:18px;color:var(--soft);font-size:.92rem}
 
 .demo{max-width:760px;margin:52px auto 0;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
-.demo form{display:flex;gap:10px;padding:18px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:end}
+.demo form{display:flex;gap:10px;padding:18px;flex-wrap:wrap;align-items:end}
 .demo label{flex:1 1 300px;font-size:.93rem;color:var(--soft)}
 .demo input{display:block;width:100%;margin-top:6px;height:50px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:500 1rem var(--mono)}
-.demo pre{background:var(--term);color:#dbe6e6;padding:22px 20px;min-height:276px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem;line-height:1.7}
+.stage{position:relative;height:430px;overflow:hidden;background:var(--term);color:#dbe6e6;font:500 .86rem/1.65 var(--mono);font-variant-ligatures:none}
+.win{position:absolute;inset:0;display:flex;flex-direction:column;transform-origin:50% 40%}
+.bar{flex:none;display:flex;align-items:center;gap:7px;height:38px;padding:0 16px;background:#121c20;color:#8b9da1}
+.bar i{width:11px;height:11px;border-radius:50%;background:#33444a}.bar b{font:500 .8rem var(--mono);margin-left:8px}
+.screen{position:relative;flex:1;overflow:hidden;padding:16px 20px 66px}
+.lines{display:flex;flex-direction:column;justify-content:flex-end;min-height:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.lines p{min-height:1.65em}.lines .cur::after{content:"";display:inline-block;width:.55em;height:1.1em;margin-left:1px;background:#dbe6e6;vertical-align:-.2em}
+.lines .no{color:#ff9d8a}.lines .yes{color:#7fd6a4}.lines .you{color:#fff}
+.night{position:absolute;inset:0;display:grid;place-items:center;background:#070c0e;opacity:0;pointer-events:none;color:#ffe37d;font:700 3.2rem/1 var(--hand)}
+.gate{position:absolute;left:0;right:0;bottom:64px;height:0;pointer-events:none}
+.post{position:absolute;right:26px;bottom:-64px;width:30px;height:130px;border-radius:7px 7px 0 0;background:#5d7178;box-shadow:inset -8px 0 #475960}
+.post::after{content:"";position:absolute;left:8px;top:-9px;width:14px;height:14px;border-radius:50%;background:var(--lamp,#7fd6a4)}
+.arm{position:absolute;right:40px;bottom:44px;width:calc(100% - 84px);height:20px;border-radius:5px;transform-origin:100% 50%;background:repeating-linear-gradient(115deg,#ffd94f 0 34px,#142024 34px 60px);box-shadow:0 5px 18px #000a}
+.slip{position:absolute;left:12%;top:-10px;min-width:210px;max-width:min(330px,78%);padding:9px 18px 15px;background:#ffe37d;color:#142024;transform:rotate(-3deg);transform-origin:50% 0;box-shadow:0 8px 20px #0009;clip-path:polygon(0 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px))}
+.slip small{display:block;font:700 .68rem var(--mono);letter-spacing:.02em;color:#6b5600}.slip span{font:700 1.7rem/1.02 var(--hand);overflow-wrap:anywhere}
+.say{position:absolute;left:0;right:0;bottom:0;height:62px;padding:0 72px 0 20px;display:flex;align-items:center;background:linear-gradient(transparent,#070c0e 24%);color:#fff;font:650 1.12rem/1.25 var(--sans)}
+.steps4{display:flex;gap:4px;padding:8px 10px;border-block:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.steps4 button{flex:none;min-height:44px;padding:0 13px;border:0;border-radius:8px;background:none;color:var(--soft);font-size:.92rem;font-weight:600;cursor:pointer}
+.steps4 button:hover{color:var(--text)}.steps4 [aria-current=step]{background:var(--panel2);color:var(--text)}
+#play{color:var(--accent);min-width:76px}
 .d{color:#8b9da1}.hl{background:#ffe37d;color:#1a1500;padding:1px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .demo .cap{padding:11px 20px;font-size:.86rem;color:var(--soft);border-top:1px solid var(--line)}
 
@@ -145,7 +164,8 @@ footer a{padding:6px 0}
  .facts,.three{grid-template-columns:1fr;gap:26px}.three pre{min-height:0}.steps li{grid-template-columns:1fr;gap:16px}
  section.s{padding:68px 0}nav a.opt{display:none}
 }
-@media(max-width:520px){body{font-size:16px}nav a{padding:10px 8px}.demo .btn{width:100%;justify-content:center}.stick{width:290px;font-size:1.8rem}
+@media(max-width:520px){.stage{height:520px;font-size:.74rem}.screen{padding:12px 46px 66px 14px}.post{right:10px}.arm{right:24px;width:calc(100% - 38px)}.slip{left:4%;min-width:170px;max-width:84%;padding:7px 14px 12px}.slip span{font-size:1.45rem}.night{font-size:2.6rem}.say{font-size:1rem;padding-left:14px}
+ body{font-size:16px}nav a{padding:10px 8px}.demo .btn{width:100%;justify-content:center}.stick{width:290px;font-size:1.8rem}
  table:not(.cmp),table:not(.cmp) :is(tbody,tr,th,td){display:block}table:not(.cmp) thead{display:none}table:not(.cmp) th{border:0;padding:14px 0 0}table:not(.cmp) td{padding:2px 0 14px}
  .cmp{min-width:600px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
@@ -174,9 +194,16 @@ footer a{padding:6px 0}
 <p class="tiny">Free and open source. No account, no tracking.</p>
 
 <div class="demo">
-<form id="try"><label for="line">Try it. What were you about to do?<input id="line" maxlength="120" autocomplete="off" value="next: reset the clock in the retry test"></label><button class="btn main" type="submit">Park it</button></form>
-<pre id="term" aria-live="polite"></pre>
-<p class="cap">A demo on this page with made-up commits. What you type stays in your browser.</p>
+<div class="stage" id="stage" aria-hidden="true">
+<div class="win" id="win"><div class="bar"><i></i><i></i><i></i><b id="where">Claude Code</b></div><div class="screen"><div class="lines" id="lines"></div></div></div>
+<div class="night" id="night"><span>Two days later</span></div>
+<div class="gate" id="gate"><div class="arm" id="arm"><div class="slip" id="slip"><small>on hold</small><span></span></div></div><div class="post"></div></div>
+<p class="say" id="say"></p>
+</div>
+<p class="vh">In this demo, a person leaves the note "hold: not before Ana says yes". Their AI finishes the work and tries to push. Parking note stops the push. Two days later, park list shows the note, and park back 1 opens the same session again. The person clears the note, and the push goes through.</p>
+<div class="steps4" id="chapters"><button type="button" id="play">Pause</button><button type="button" data-at="0">1. Leave a line</button><button type="button" data-at="1">2. The AI is stopped</button><button type="button" data-at="2">3. Go back</button><button type="button" data-at="3">4. Let it go</button></div>
+<form id="try"><label for="line">Put your own words on the gate<input id="line" maxlength="60" autocomplete="off" value="not before Ana says yes"></label><button class="btn main" type="submit">Park it</button></form>
+<p class="cap">A drawn demo with a made-up project, shortened. What you type stays in your browser.</p>
 </div>
 </div></div>
 
@@ -330,26 +357,91 @@ $('#theme').onclick = () => {
   document.documentElement.dataset.theme = t;
   try { localStorage.setItem('theme', t); } catch {}
 };
-// Demo. The person's words only ever go in as text.
-const term = $('#term');
-const put = (text, cls) => { const e = document.createElement('span'); if (cls) e.className = cls; e.textContent = text; term.append(e); };
-let later;
-function saved(line) {
-  term.textContent = ''; put('> /parking-note:park ' + line + '\n\n', 'd');
-  put('Parked. You will see this when you come back:\n    '); put(line, 'hl'); put('\n');
+// Demo. draw(ms) paints any moment, so it can be paused, jumped to and filmed.
+// The person's words only ever go in as text.
+let words = $('#line').value;
+const T = { gate: 5700, night: 9800, list: 11300, open: 16000, done: 18700, lift: 20300, end: 25500 };
+const CHAPTERS = [0, 4300, T.night, T.done - 300];
+const SAY = [[0, 'You leave one line before you go.'], [3900, 'Your AI finishes, and tries to push.'], [T.gate + 100, 'Stopped, by your own words.'], [T.night, ''], [T.list, 'Which session was it? They are all in one list.'], [13900, 'One command opens that exact session.'], [T.open + 300, 'Your words, and what changed since.'], [T.done, 'You clear the note.'], [T.lift, 'Now it can go.']];
+const cut = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
+// [from, class, text, typed for ms]. Three screens: before, the list, and the session opened again.
+const first = () => [
+  [500, 'you', '> /parking-note:park hold: ' + words, 2100],
+  [2900, '', 'Parked. You will see this when you come back:'], [2900, 'hl', words],
+  [2900, 'd', 'On hold: the AI is stopped when it tries to push…'],
+  [4000, '', '● All 42 tests pass. Pushing the release.'], [4900, '', '● Bash(git push origin main)'],
+  [T.gate, 'no', '  On hold by the person\'s parking note'], [7300, '', '● It\'s ready, but your note says to wait. I\'ll stop here.'],
+];
+const list = () => [
+  [T.list, 'you', '$ park list', 700],
+  [12300, '', '1. ~/shop · 2 days ago · Claude Code · ON HOLD'], [12300, 'hl', words], [12300, 'd', '   1 new commit since'], [12300, '', ' '],
+  [12300, '', '2. ~/website · 3 days ago · Codex'], [12300, 'hl', 'try the smaller font'], [12300, '', ' '],
+  [14000, 'you', '$ park back 1', 900], [15200, '', 'Opening your Claude Code session in ~/shop'],
+];
+const again = () => [
+  [T.open, 'd', '● Bash(git push origin main)'], [T.open, 'd', '● It\'s ready, but your note says to wait. I\'ll stop here.'], [T.open, '', ' '],
+  [T.open + 500, '', 'You parked this 2 days ago on main, ON HOLD:'], [T.open + 500, 'hl', words],
+  [T.open + 500, '', '  1 new commit:'], [T.open + 500, '', '    - Approve the 2.0 release'],
+  [T.done, 'you', '> /parking-note:park done', 1000], [20100, '', 'Cleared 1 note'],
+  [21100, 'you', '> push it', 500], [22200, '', '● Bash(git push origin main)'], [23000, 'yes', '  main -> main'],
+];
+const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+const drop = (x) => { x = Math.min(1, Math.max(0, x)); const y = 1 - x; return x < 0.55 ? (x / 0.55) ** 2 : 1 - Math.sin((x - 0.55) / 0.45 * Math.PI) * 0.09 * y * 2; };
+let painted = '';
+function draw(ms) {
+  const scene = ms < T.night + 700 ? 0 : ms < T.open ? 1 : 2;
+  const rows = [first, list, again][scene]().filter((r) => ms >= r[0]).map(([at, cls, text, typing]) => {
+    const n = typing ? Math.ceil(text.length * Math.min(1, (ms - at) / typing)) : text.length;
+    return [cls + (typing && n < text.length ? ' cur' : ''), text.slice(0, n)];
+  });
+  const key = JSON.stringify([scene, rows]);
+  if (key !== painted) {
+    painted = key;
+    $('#lines').replaceChildren(...rows.map(([cls, text]) => {
+      const p = document.createElement('p');
+      if (cls === 'hl') { const e = document.createElement('span'); e.className = 'hl'; e.textContent = text; p.append('    ', e); } else { p.className = cls; p.textContent = text; }
+      return p;
+    }));
+    $('#where').textContent = scene === 1 ? 'Terminal' : 'Claude Code · ~/shop';
+  }
+  const night = Math.min(ease((ms - T.night) / 500), 1 - ease((ms - T.night - 1100) / 400));
+  $('#night').style.opacity = night;
+  const pop = ease((ms - T.open) / 450);
+  $('#win').style.transform = scene === 2 && pop < 1 ? `scale(${0.86 + 0.14 * pop})` : '';
+  $('#win').style.opacity = scene === 2 ? 0.2 + 0.8 * pop : 1;
+  const down = scene === 1 ? 0 : scene === 0 ? drop((ms - T.gate) / 620) : ease((ms - T.open - 600) / 500) * (1 - ease((ms - T.lift) / 800));
+  $('#gate').style.visibility = scene === 1 || night > 0.98 ? 'hidden' : '';
+  // The text moves up to make room for the gate.
+  $('.screen').style.paddingBottom = `${66 + 82 * Math.min(1, Math.max(0, down))}px`;
+  $('#arm').style.transform = `rotate(${89 * (1 - down)}deg)`;
+  $('#slip').style.transform = `rotate(${-3 + (scene === 0 ? Math.sin((ms - T.gate) / 110) * 9 * Math.exp(-Math.max(0, ms - T.gate - 340) / 420) * (down > 0.5) : 0)}deg)`;
+  $('#slip').style.visibility = down > 0.02 ? '' : 'hidden';
+  $('.post').style.setProperty('--lamp', down > 0.5 ? '#ff7d66' : '#7fd6a4');
+  $('#say').textContent = SAY.filter((x) => ms >= x[0]).pop()[1];
+  const now = CHAPTERS.filter((x) => ms >= x).length - 1;
+  all('#chapters [data-at]').forEach((b, i) => { if (i === now) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
 }
-function back(line) {
-  put('\n15 hours later, in a new session\n\n', 'd');
-  put('You parked this 15 hours ago on main:\n    '); put(line, 'hl');
-  put('\n  2 new commits:\n    - Return 409 on duplicate webhook\n    - Fix rounding in cart total\n  2 files changed: src/cart.js, src/webhook.js');
+let at = 0, playing = false, seen = false, last = 0;
+function tick(now) {
+  if (!playing || !seen) return;
+  at += Math.min(100, now - last); last = now;
+  if (at >= T.end) at = 0;
+  draw(at); requestAnimationFrame(tick);
 }
-$('#try').onsubmit = (e) => {
-  e.preventDefault();
-  const line = $('#line').value.trim();
-  if (!line) { $('#line').focus(); return; }
-  clearTimeout(later); saved(line); later = setTimeout(() => back(line), 1100);
-};
-saved($('#line').value); back($('#line').value);
+function run(on) {
+  const was = playing && seen; playing = on;
+  $('#play').textContent = on ? 'Pause' : 'Play';
+  if (on && seen && !was) { last = performance.now(); requestAnimationFrame(tick); }
+}
+$('#play').onclick = () => run(!playing);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Without motion, a step shows its finished picture.
+const still = [3800, 9500, 18500, 25000];
+all('#chapters [data-at]').forEach((b, i) => { b.onclick = () => { at = calm ? still[i] : CHAPTERS[i]; draw(at); if (!calm) run(true); }; });
+function own() { words = cut($('#line').value.trim().replace(/^hold:\s*/i, '') || 'not before Ana says yes', 60); $('#slip span').textContent = words; painted = ''; }
+$('#try').onsubmit = (e) => { e.preventDefault(); own(); at = calm ? still[1] : 0; draw(at); if (!calm) run(true); $('#stage').scrollIntoView({ block: 'nearest' }); };
+own(); at = calm ? still[1] : 0; draw(at);
+if (calm) run(false); else { playing = true; new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && playing) { last = performance.now(); requestAnimationFrame(tick); } }, { threshold: 0.35 }).observe($('#stage')); }
 // Tabs
 const tabs = all('[role=tab]');
 // Hidden from here, so that every tool's steps can be read without JavaScript.

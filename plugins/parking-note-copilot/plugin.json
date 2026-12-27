@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "parking-note",
   "version": "0.2.0",
-  "description": "Type /parking-note:park and one line in your own words. Type it again without a line when you come back to see it, with what changed.",
+  "description": "Leave one line with /parking-note:park. Come back to your words, what changed in git, and the exact session. Start the line with hold: to stop the AI from pushing until you clear it.",
   "author": {
     "name": "Santhosh Kumar Ravindran",
     "url": "https://github.com/santhoshravindran7"
