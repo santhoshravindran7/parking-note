@@ -6,6 +6,7 @@
 - `hold:` at the start of a note stops the AI from pushing, merging, publishing or deploying from that project until you clear the note.
 - `park list` shows notes from all projects, newest first, numbered, with the tool and what changed since.
 - `park install` adds one more hook. Run it again after updating. Codex asks you to review the new hook.
+- Copilot CLI has a plugin folder of its own, in the Agent Plugins 1.0.0 layout. The commands stay the same.
 
 ## 0.1.0
 

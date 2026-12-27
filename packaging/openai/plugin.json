@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "parking-note",
+  "version": "0.2.0",
+  "description": "Save one line in your own words before you leave a project. Ask for it when you come back, with what changed in git.",
+  "author": {
+    "name": "Santhosh Kumar Ravindran",
+    "url": "https://github.com/santhoshravindran7"
+  },
+  "homepage": "https://santhoshravindran7.github.io/parking-note/",
+  "repository": "https://github.com/santhoshravindran7/parking-note",
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "context",
+    "resume",
+    "git"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Parking note",
+        "shortDescription": "Save one line, read it later",
+        "longDescription": "Before you leave a project, ask to park one line in your own words. When you come back, ask for your parking notes: you get exactly that line, how long ago you wrote it, and what changed in git since.\n\nIt runs on your own computer and needs Node 18 or newer. Notes are plain text files in your home folder, in .parking-note. The model handles your line, so it sees the words. A note does not appear by itself: you ask for it.\n\nThe version in the project's own repository uses hooks. That one keeps your line from the model, shows the note with your first message, and can stop the AI from pushing or deploying while a note is on hold. This version does none of those three.",
+        "developerName": "Santhosh Kumar Ravindran",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://santhoshravindran7.github.io/parking-note/",
+        "supportURL": "https://github.com/santhoshravindran7/parking-note/issues",
+        "privacyPolicyURL": "https://santhoshravindran7.github.io/parking-note/privacy.html",
+        "defaultPrompt": [
+          "Park this: next, fix the retry test",
+          "Show my parking notes for this project",
+          "Clear my parking notes here"
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

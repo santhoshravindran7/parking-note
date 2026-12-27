@@ -2,46 +2,27 @@
 
 # Parking note
 
-**Pick up any AI coding session where you left off.** Leave one line in your own words. Come back to that line, what changed in git, and the exact session.
+**A sticky note for your AI coding tool.** Write one line before you step away. Start it with `hold:` and your AI is stopped from publishing until you clear the note. When you come back, your words are waiting, with what changed.
+
+| | |
+| --- | --- |
+| **Friday, 6 pm.** You have to go. | You leave the note `hold: don't publish until Ana approves the prices`, ask the AI to finish the job, and go. |
+| **7 pm.** The AI finishes and runs `git push`. | It's refused. The AI is shown your note, and stops there. |
+| **Monday, 9 am.** You open the project. | Your note is there: when you left it, and what changed since. You clear it, and the push can go through. |
+
+![A person parks the note "hold: don't publish until Ana approves the prices". The AI tries git push and a gate comes down. Two days later, park back 1 opens the same session, the note is cleared, and the push goes through.](https://santhoshravindran7.github.io/parking-note/demo.gif)
+
+*A drawn demo, shortened. [Try it with your own note](https://santhoshravindran7.github.io/parking-note/).*
+
+- **It holds your AI.** Start the line with `hold:` and your AI is stopped when it tries to push, merge, publish or deploy from that project, until you clear the note.
+- **It takes you back.** `park list` shows your loose ends from five coding tools. `park back 1` opens that exact session again. This one needs the command in your terminal: [install it there too](#install).
+- **It tells you what moved.** Your line comes back word for word, with the commits and files that changed since.
 
 ```
-❯ /park don't merge yet: check "total" when $tax is 0
-
-  Parked. You will see this when you come back:
-      don't merge yet: check "total" when $tax is 0
+/plugin install parking-note --marketplace santhoshravindran7/parking-note     in Claude Code
 ```
 
-Later, in a new session:
-
-```
-  You parked this 3 hours ago on main:
-      don't merge yet: check "total" when $tax is 0
-    2 new commits:
-      - Add tax table for 2027
-      - Fix rounding in cart total
-    2 files changed: src/cart.js, src/login.js
-```
-
-Closed everything? See your loose ends across all your tools, and go back into one:
-
-```
-$ park list
-1. ~/shop · 3 hours ago · Claude Code
-     don't merge yet: check "total" when $tax is 0
-   2 new commits since, 2 files changed
-
-2. ~/website · 1 day ago (2026-12-26 18:20) · Codex
-     try the smaller font, then ask Sam
-
-$ park back 1
-Opening your Claude Code session in ~/shop
-```
-
-And when it must not go out without you, start the line with `hold:`. Your AI is then stopped when it tries to push, merge, publish or deploy from that project, until you clear the note:
-
-```
-❯ /park hold: not before Ana says yes
-```
+[Codex, Gemini CLI, Copilot CLI, OpenCode, Cursor and the terminal](#install) are further down.
 
 It is a small command, `park`, and it works inside Claude Code, Codex, Gemini CLI, OpenCode and Copilot CLI. Free, MIT licence, no account, no tracking, no dependencies. [Website](https://santhoshravindran7.github.io/parking-note/)
 
@@ -123,6 +104,7 @@ When it cannot be sure, it leaves a file out rather than guess. So a change of l
 A `hold:` note is a brake, not a lock. Before the AI runs a command, our hook reads it and refuses `git push`, `git merge`, `gh pr merge`, `npm publish` and similar, common deploy commands, and `park done`. Know its limits:
 
 - It reads the command, it does not run it. A script or alias that pushes inside is not seen, and very unusual quoting could hide a push. For something that must never happen, also protect the branch on GitHub.
+- Leave the note before you give the AI its next job. A tool that is busy may queue your line, and nothing is on hold until you see "Parked". `park 'hold: ...'` in a terminal in that project saves at once.
 - It covers tools where Parking note is set up and its hooks run. Cursor and the MCP server alone do not hold anything.
 - The hooks look at shell commands and at MCP tools that merge or push. An AI that sets out to get past it could edit your notes or the tool's settings with its file tool.
 - If the notes file is damaged, these commands are refused until you have looked at it. If it can't be read at all, nothing is held.

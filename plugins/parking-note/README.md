@@ -18,6 +18,16 @@ To install it in Claude Code:
 
 It works through hooks: small commands on your own computer that run `node app/bin/park.js`. The hook stops the line before the model is called. If the tool does not run the hook (Codex until you trust it, or no `node` on your computer), the line goes to the model and is not saved. If you do not see "Parked", it was not saved.
 
-Notes are plain text in `~/.parking-note`. The plugin sends nothing anywhere. Do not store passwords. Needs Node 18 or newer. Tested on Linux.
+What runs, and when. Each one is the same program with a different word after it:
+
+- When a session starts (Claude Code, Codex): shows your open notes for this project.
+- When you send a message: saves or shows a note if the message is the command above, and otherwise lets it through unchanged. In Claude Code and Codex it also shows your note after 30 minutes away.
+- Before the AI runs a shell command or an MCP tool: refuses it if a note is on hold and the command pushes, merges, publishes or deploys. The refusal shows the AI the words of that note, so the model sees them then. Otherwise it does nothing.
+
+It reads your project's git history with your own `git`, and changes nothing in it.
+
+Notes are plain text in `~/.parking-note`, with the project folder, the branch and commit, the names and checksums of files with uncommitted changes, and the id of the session you were in. Empty files in `~/.parking-note/seen` remember when a session was last active; old ones are cleared out after 14 days. The plugin sends nothing anywhere. Do not store passwords. Needs Node 18 or newer. Tested on Linux.
+
+For Copilot CLI, the marketplace now installs the folder `plugins/parking-note-copilot`. The Copilot files here are kept for people who installed this folder directly.
 
 `app/` is a copy of the code at the top of the repository, written by `scripts/sync.js`. Change it there.

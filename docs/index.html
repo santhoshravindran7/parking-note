@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parking note: pick up any AI coding session where you left off</title>
-<meta name="description" content="Leave one line before you walk away. Come back to your words, what changed in git, and the exact AI session. Free and open source, for Claude Code, Codex, Gemini CLI, OpenCode and Copilot CLI.">
+<title>Parking note: a sticky note for your AI coding tool</title>
+<meta name="description" content="Write one line before you step away. Start it with hold: and your AI is stopped from publishing until you clear it. When you come back, your words are waiting. Free and open source.">
 <link rel="canonical" href="https://santhoshravindran7.github.io/parking-note/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Parking note">
-<meta property="og:title" content="Parking note: pick up any AI coding session where you left off">
-<meta property="og:description" content="Your words, what changed, and the exact session, across Claude Code, Codex, Gemini CLI, OpenCode and Copilot CLI. Free, MIT.">
+<meta property="og:title" content="Parking note: a sticky note for your AI coding tool">
+<meta property="og:description" content="Write one line before you step away. Start it with hold: and your AI is stopped from publishing until you clear it. When you come back, your words are waiting. Free and open source.">
 <meta property="og:url" content="https://santhoshravindran7.github.io/parking-note/">
 <meta property="og:image" content="https://santhoshravindran7.github.io/parking-note/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A yellow note tucked under a windscreen wiper, next to the name Parking note.">
+<meta property="og:image:alt" content="A striped gate with a yellow note, not before Ana says yes, comes down in front of an AI that tries to push.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1113">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -52,18 +52,11 @@ nav a:hover{color:var(--text)}
 #theme{width:44px;height:44px;border:0;background:none;color:var(--soft);cursor:pointer;display:grid;place-items:center}
 #theme:hover{color:var(--text)}
 
-.hero{position:relative;text-align:center;padding:0 0 76px}
+.hero{position:relative;text-align:center;padding:54px 0 70px}
 .bays{position:absolute;inset:0 0 auto;height:250px;width:100%;color:var(--paint);-webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent);pointer-events:none}
-.scene{position:relative;display:block;width:230px;height:206px;margin:0 auto;overflow:visible}
-.wiper{transform-origin:14px 190px;animation:swipe 1.5s cubic-bezier(.5,0,.2,1) .25s both}
-.note{transform-origin:115px 120px;animation:land .7s cubic-bezier(.2,.9,.3,1.25) .85s both}
-.eye{animation:blink 5.5s 3s infinite;transform-box:fill-box;transform-origin:center}
-@keyframes swipe{0%{transform:rotate(0)}45%{transform:rotate(-62deg)}100%{transform:rotate(0)}}
-@keyframes land{0%{transform:translate(70px,-130px) rotate(38deg);opacity:0}100%{transform:none;opacity:1}}
-@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
-h1{position:relative;font-size:clamp(2.65rem,7.4vw,5rem);line-height:1;letter-spacing:-.032em;font-weight:700;margin-top:22px;text-wrap:balance}
+h1{position:relative;font-size:clamp(2.4rem,5.4vw,3.9rem);line-height:1.02;letter-spacing:-.032em;font-weight:700;text-wrap:balance}
 h1 em{font:700 1.24em/.7 var(--hand);letter-spacing:-.01em;color:var(--accent);padding-right:.04em}
-.lede{max-width:35em;margin:24px auto 0;color:var(--soft);font-size:clamp(1.06rem,2vw,1.2rem);text-wrap:balance}
+.lede code{white-space:nowrap}.lede{max-width:35em;margin:24px auto 0;color:var(--soft);font-size:clamp(1.06rem,2vw,1.2rem);text-wrap:balance}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:10px;border:1px solid var(--line);font-weight:650;text-decoration:none;background:none;cursor:pointer}
 .btn:hover{border-color:var(--soft)}
@@ -72,10 +65,29 @@ h1 em{font:700 1.24em/.7 var(--hand);letter-spacing:-.01em;color:var(--accent);p
 .tiny{margin-top:18px;color:var(--soft);font-size:.92rem}
 
 .demo{max-width:760px;margin:52px auto 0;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
-.demo form{display:flex;gap:10px;padding:18px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:end}
+.demo form{display:flex;gap:10px;padding:18px;flex-wrap:wrap;align-items:end}
 .demo label{flex:1 1 300px;font-size:.93rem;color:var(--soft)}
 .demo input{display:block;width:100%;margin-top:6px;height:50px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:500 1rem var(--mono)}
-.demo pre{background:var(--term);color:#dbe6e6;padding:22px 20px;min-height:276px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem;line-height:1.7}
+.stage{position:relative;height:455px;overflow:hidden;background:var(--term);color:#dbe6e6;font:500 .86rem/1.65 var(--mono);font-variant-ligatures:none}
+.win{position:absolute;inset:0;display:flex;flex-direction:column;transform-origin:50% 40%}
+.bar{flex:none;display:flex;align-items:center;gap:7px;height:38px;padding:0 16px;background:#121c20;color:#8b9da1}
+.bar i{width:11px;height:11px;border-radius:50%;background:#33444a}.bar b{font:500 .8rem var(--mono);margin-left:8px}
+.screen{position:relative;flex:1;overflow:hidden;padding:16px 20px 66px}
+.lines{display:flex;flex-direction:column;justify-content:flex-end;min-height:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.lines p{min-height:1.65em}.lines .cur::after{content:"";display:inline-block;width:.55em;height:1.1em;margin-left:1px;background:#dbe6e6;vertical-align:-.2em}
+.lines .no{color:#ff9d8a}.lines .yes{color:#7fd6a4}.lines .you{color:#fff}
+.night{position:absolute;inset:0;display:grid;place-items:center;background:#070c0e;opacity:0;pointer-events:none;color:#ffe37d;font:700 3.2rem/1 var(--hand)}
+.gate{position:absolute;left:0;right:0;bottom:64px;height:0;pointer-events:none}
+.post{position:absolute;right:26px;bottom:-64px;width:30px;height:148px;border-radius:7px 7px 0 0;background:#5d7178;box-shadow:inset -8px 0 #475960}
+.post::after{content:"";position:absolute;left:8px;top:-9px;width:14px;height:14px;border-radius:50%;background:var(--lamp,#7fd6a4)}
+.arm{position:absolute;right:40px;bottom:62px;width:calc(100% - 84px);height:20px;border-radius:5px;transform-origin:100% 50%;background:repeating-linear-gradient(115deg,#ffd94f 0 34px,#142024 34px 60px);box-shadow:0 5px 18px #000a}
+.slip{position:absolute;left:12%;top:-16px;min-width:210px;max-width:min(330px,78%);padding:9px 18px 15px;background:#ffe37d;color:#142024;transform:rotate(-3deg);transform-origin:50% 0;box-shadow:0 8px 20px #0009;clip-path:polygon(0 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px))}
+.slip small{display:block;font:700 .68rem var(--mono);letter-spacing:.02em;color:#6b5600}.slip span{font:700 1.7rem/1.02 var(--hand);overflow-wrap:anywhere}
+.say{position:absolute;left:0;right:0;bottom:0;height:62px;padding:0 72px 0 20px;display:flex;align-items:center;background:linear-gradient(transparent,#070c0e 24%);color:#fff;font:650 1.12rem/1.25 var(--sans)}
+.steps4{display:flex;gap:4px;padding:8px 10px;border-block:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.steps4 button{flex:none;min-height:44px;padding:0 13px;border:0;border-radius:8px;background:none;color:var(--soft);font-size:.92rem;font-weight:600;cursor:pointer}
+.steps4 button:hover{color:var(--text)}.steps4 [aria-current=step]{background:var(--panel2);color:var(--text)}
+#play{color:var(--accent);min-width:76px}
 .d{color:#8b9da1}.hl{background:#ffe37d;color:#1a1500;padding:1px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .demo .cap{padding:11px 20px;font-size:.86rem;color:var(--soft);border-top:1px solid var(--line)}
 
@@ -83,20 +95,27 @@ section.s{padding:92px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.06;letter-spacing:-.035em;font-weight:700;max-width:17em;text-wrap:balance}
 h3{font-size:1.22rem;line-height:1.3;letter-spacing:-.015em;font-weight:680}
 .sub{max-width:40em;margin-top:18px;color:var(--soft);text-wrap:pretty}
-.why{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
-.stick{position:relative;justify-self:center;width:min(360px,100%);aspect-ratio:1/1.02;background:var(--paper);color:var(--ink);padding:34px 30px;transform:rotate(3deg);font:600 2.05rem/1.16 var(--hand);display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,0 100%)}
-.stick::after{content:"";position:absolute;right:0;bottom:0;width:12%;height:12%;background:#dcb945;clip-path:polygon(0 0,100% 0,0 100%)}
-.stick small{font:500 .82rem/1.5 var(--mono)}
-.facts{margin-top:58px;display:grid;grid-template-columns:repeat(3,1fr);gap:38px}
-.facts p,.steps p{color:var(--soft);margin-top:8px}
-
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:48px}
-.three>*{min-width:0}.three pre{background:var(--term);color:#dbe6e6;border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;min-height:250px;font-size:.76rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.three>*{min-width:0}.three .slipn{margin:16px 0 18px;min-height:104px}
+.story{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px;text-align:left;counter-reset:n}
+.story li{display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 16px 18px}
+.story h2{font-size:1.14rem;line-height:1.3;letter-spacing:-.015em;font-weight:680;max-width:none}.story h2 b{display:block;font-size:.9rem;font-weight:560;color:var(--soft);letter-spacing:0}
+.story li>p{font-size:.97rem;line-height:1.5;color:var(--soft)}
+.pic{height:212px;margin:14px 0 14px;padding:14px;border-radius:10px;background:var(--term);color:#eef4f3;display:flex;flex-direction:column;justify-content:center;gap:11px;overflow:hidden}
+.who{font-size:.86rem;color:#a3b2b6}
+.slipn{position:relative;background:#ffe37d;color:#142024!important;font:700 1.62rem/1.06 var(--hand);padding:13px 15px 15px;transform:rotate(-1.5deg);clip-path:polygon(0 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%);overflow-wrap:anywhere}
+.slipn.small{font-size:1.36rem;padding:10px 13px 12px}
+.eyes{display:block;width:26px;height:11px;margin-bottom:5px;background:radial-gradient(circle at 4px 5px,#142024 4px,transparent 4.6px),radial-gradient(circle at 21px 5px,#142024 4px,transparent 4.6px)}
+.bub{align-self:flex-start;background:#223138;border-radius:12px 12px 12px 3px;padding:9px 13px;font-size:.98rem;line-height:1.4}
+.load{height:8px;border-radius:4px;background:#223138;overflow:hidden}.load i{display:block;height:100%;width:72%;background:#7fd6a4;animation:load 5s ease-out infinite}
+@keyframes load{0%{width:4%}60%,100%{width:72%}}
+.barr{height:13px;flex:none;border-radius:4px;margin-top:-6px;background:repeating-linear-gradient(115deg,#ffd94f 0 22px,#142024 22px 38px)}
+.since{font-size:.92rem;color:#a3b2b6}.since b{color:#7fd6a4;font-weight:600}
+.see{margin-top:64px;font-size:1.5rem}
 .three p{color:var(--soft)}
-.wide{overflow-x:auto;margin-top:34px}.cmp{min-width:0}.cmp thead th{color:var(--soft);font-size:.95rem}.cmp th,.cmp td{padding-right:18px}.cmp td:last-child,.cmp thead th:last-child{color:var(--text);font-weight:650}
-.queue{margin-top:58px;padding-top:38px;border-top:1px solid var(--line)}
+.wide{overflow-x:auto;margin-top:34px}.cmp{min-width:0}.cmp thead th{color:var(--soft);font-size:.95rem}.cmp th,.cmp td{padding-right:18px}.cmp td:last-child,.cmp thead th:last-child{color:var(--text)}.cmp tbody th{font-weight:650;width:23%}.cmp td{width:38%}
 .steps{margin-top:52px;border-top:1px solid var(--line)}
-.steps li{display:grid;grid-template-columns:300px 1fr;gap:40px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
+.steps li{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
 .steps pre,.code{background:var(--term);color:#dbe6e6;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;line-height:1.7}
 .steps pre{white-space:pre-wrap}
 
@@ -106,7 +125,7 @@ h3{font-size:1.22rem;line-height:1.3;letter-spacing:-.015em;font-weight:680}
 [role=tab][aria-selected=true]{color:var(--text);border-color:var(--accent)}
 [role=tab]:focus-visible{outline-offset:-3px}
 .panel{padding-top:30px;display:grid;grid-template-columns:1.35fr 1fr;gap:44px;min-height:290px;align-items:start}
-.panel[hidden]{display:none}.panel>*,.join .in>*,.steps li>*,.why>*{min-width:0}
+.panel[hidden]{display:none}.panel>*,.join .in>*,.steps h3+*{margin-top:8px}.steps li>*{min-width:0}
 .cmd{display:flex;align-items:center;gap:8px;background:var(--term);color:#eef4f3;border:1px solid var(--line);border-radius:12px;padding:5px 6px 5px 18px;margin-top:10px}
 .cmd code{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 0;line-height:1.55}
 .cmd button{flex:none;min-width:74px;min-height:42px;border:0;border-radius:8px;background:#1f2d32;color:#eef4f3;font-size:.88rem;font-weight:620;cursor:pointer}
@@ -140,14 +159,16 @@ footer{padding:44px 0 56px;color:var(--soft);font-size:.96rem}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline}
 footer p{margin-right:auto}
 footer a{padding:6px 0}
+@media(max-width:1020px){.story{grid-template-columns:1fr 1fr}}
 @media(max-width:820px){
- .why,.honest,.join .in,.panel{grid-template-columns:1fr;gap:40px}.panel{gap:28px}
- .facts,.three{grid-template-columns:1fr;gap:26px}.three pre{min-height:0}.steps li{grid-template-columns:1fr;gap:16px}
+ .honest,.join .in,.panel{grid-template-columns:1fr;gap:40px}.panel{gap:28px}
+ .three{grid-template-columns:1fr;gap:26px}.three .slipn{min-height:0;max-width:340px}.steps li{grid-template-columns:1fr;gap:16px}
  section.s{padding:68px 0}nav a.opt{display:none}
 }
-@media(max-width:520px){body{font-size:16px}nav a{padding:10px 8px}.demo .btn{width:100%;justify-content:center}.stick{width:290px;font-size:1.8rem}
- table:not(.cmp),table:not(.cmp) :is(tbody,tr,th,td){display:block}table:not(.cmp) thead{display:none}table:not(.cmp) th{border:0;padding:14px 0 0}table:not(.cmp) td{padding:2px 0 14px}
- .cmp{min-width:600px}}
+@media(max-width:520px){.stage{height:560px;font-size:.74rem}.screen{padding:12px 46px 66px 14px}.post{right:10px}.arm{right:24px;width:calc(100% - 38px)}.slip{left:4%;min-width:170px;max-width:84%;padding:7px 14px 12px}.slip span{font-size:1.45rem}.night{font-size:2.6rem}.say{font-size:1rem;padding-left:14px}
+ body{font-size:16px}nav a{padding:10px 8px}.demo .btn{width:100%;justify-content:center}
+ table:not(.cmp),table:not(.cmp) :is(tbody,tr,th,td){display:block}table:not(.cmp) thead{display:none}table:not(.cmp) th{border:0;padding:14px 0 0}table:not(.cmp) td{padding:2px 0 14px}.cmp,.cmp :is(tbody,tr,th,td){display:block}.cmp thead{display:none}.cmp tbody th,.cmp td{width:auto;border:0;padding:4px 0}.cmp tr{padding:16px 0;border-bottom:1px solid var(--line)}.cmp td:nth-child(2)::before{content:"Your tool: "}.cmp td:last-child::before{content:"The note: ";color:var(--accent)}
+ .story{grid-template-columns:1fr}.pic{height:auto;min-height:150px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -155,7 +176,7 @@ footer a{padding:6px 0}
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="in">
 <a class="brand" href="#top"><img src="favicon.svg" alt="">Parking note</a>
-<nav aria-label="Main"><a class="opt" href="#different">Why</a><a class="opt" href="#how">How it works</a><a href="#install">Install</a><a class="opt" href="#contribute">Contribute</a><a href="https://github.com/santhoshravindran7/parking-note">GitHub</a></nav>
+<nav aria-label="Main"><a class="opt" href="#how">How to use it</a><a class="opt" href="#different">What's different</a><a href="#install">Install</a><a class="opt" href="#contribute">Contribute</a><a href="https://github.com/santhoshravindran7/parking-note">GitHub</a></nav>
 <button id="theme" type="button" aria-label="Switch between light and dark"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </div></header>
 
@@ -163,90 +184,71 @@ footer a{padding:6px 0}
 <div class="hero" id="top">
 <svg class="bays" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g stroke="currentColor" stroke-width="7" fill="none"><path d="M-40 330 90 0M150 330 235 0M340 330 380 0M860 330 820 0M1050 330 965 0M1240 330 1110 0"/></g></svg>
 <div class="in">
-<svg class="scene" viewBox="0 0 230 206" role="img" aria-label="A yellow note with two eyes, tucked under a windscreen wiper">
-<g class="note"><g transform="rotate(-7 115 110)"><path d="M62 34h106v126l-18 18H62z" fill="#ffe37d"/><path d="M168 160h-18v18z" fill="#d9b43c"/><path d="M80 56h70M80 72h46" stroke="#142024" stroke-width="6" opacity=".85"/>
-<g class="eye"><ellipse cx="98" cy="107" rx="7" ry="9" fill="#142024"/><circle cx="100.500" cy="103.500" r="2.300" fill="#fff"/></g><g class="eye"><ellipse cx="132" cy="107" rx="7" ry="9" fill="#142024"/><circle cx="134.500" cy="103.500" r="2.300" fill="#fff"/></g></g></g>
-<g class="wiper" fill="none" stroke-linecap="round"><path d="M14 190 116 142" stroke="#5d7178" stroke-width="7"/><path d="M26 160 214 120" stroke="#5d7178" stroke-width="13"/><path d="M26 160 214 120" stroke="#1d2a2f" stroke-width="8"/><circle cx="14" cy="190" r="8" fill="#5d7178"/></g>
-</svg>
-<h1>Pick up right where <em>you</em> left off</h1>
-<p class="lede">Leave one line before you walk away from an AI coding session. Later, <code>park back</code> opens that exact session again, with your words and what changed. Start the line with <code>hold:</code> and your AI is stopped from pushing until you say so.</p>
-<div class="cta"><a class="btn main" href="#install">Install it</a><a class="btn" href="#how">How it works</a></div>
-<p class="tiny">Free and open source. No account, no tracking.</p>
-
-<div class="demo">
-<form id="try"><label for="line">Try it. What were you about to do?<input id="line" maxlength="120" autocomplete="off" value="next: reset the clock in the retry test"></label><button class="btn main" type="submit">Park it</button></form>
-<pre id="term" aria-live="polite"></pre>
-<p class="cap">A demo on this page with made-up commits. What you type stays in your browser.</p>
-</div>
+<h1>A sticky note for your <em>AI</em> coding tool</h1>
+<p class="lede">Write one line before you step away. Start it with <code>hold:</code> and your AI is stopped from publishing until you clear the note. When you come back, your words are waiting for you.</p>
+<ol class="story">
+<li><h2><b>Friday, 6 pm</b> You have to go</h2>
+<div class="pic"><p class="who">You type a note</p><p class="slipn"><i class="eyes"></i>hold: don't publish until Ana approves the prices</p></div>
+<p>An AI is building your online shop. You leave the note, ask it to finish the job, and go.</p></li>
+<li><h2><b>7 pm</b> The AI finishes</h2>
+<div class="pic"><p class="who">Your AI</p><p class="bub">The shop is ready. Publishing it now.</p><p class="load"><i></i></p></div>
+<p>It doesn't know about Ana. It would put the wrong prices online.</p></li>
+<li><h2><b>A moment later</b> Your note stops it</h2>
+<div class="pic"><p class="slipn small"><i class="eyes"></i>don't publish until Ana approves the prices</p><p class="barr"></p><p class="bub">Your note says to wait. I'll stop here.</p></div>
+<p>The publish command is refused before it runs.</p></li>
+<li><h2><b>Monday, 9 am</b> You're back</h2>
+<div class="pic"><p class="who">You left this 2 days ago</p><p class="slipn small"><i class="eyes"></i>don't publish until Ana approves the prices</p><p class="since">Changed since: <b>New prices from Ana</b></p></div>
+<p>You see why it's waiting. Ana said yes, so you clear the note, and the shop can go online.</p></li>
+</ol>
+<div class="cta"><a class="btn main" href="#install">Install it</a><a class="btn" href="#how">See how to use it</a></div>
+<p class="tiny">Free and open source. For Claude Code, Codex, Gemini CLI, OpenCode and Copilot CLI: tools where an AI writes code on your computer.</p>
 </div></div>
 
-<section class="s" id="why"><div class="in">
-<div class="why">
-<div><h2>Your tool remembers what happened. Only you know what came next.</h2>
-<p class="sub">You leave an AI coding session for lunch, a meeting or the night. The history is all there when you return, but the thought you were holding isn't in it. A recap can tell you what was done. It can't tell you what you meant to do.</p>
-<p class="sub">So write that part down, in your words, in the place you'll come back to.</p></div>
-<figure class="stick"><span>don't merge yet: check the total when tax is 0</span><small>parked 15 hours ago<br>2 new commits since</small></figure>
-</div>
-<div class="facts">
-<div><h3>Your exact words</h3><p>Nothing is summarised or rewritten. The line you typed is the line you get back.</p></div>
-<div><h3>Plain facts from git</h3><p>New commits, changed files and a switched branch since you left. When it can't be sure, it leaves a file out.</p></div>
-<div><h3>Kept from the model</h3><p>In your coding tool, a hook saves the line before the AI is called. It's a note to you, not a prompt. Only a <code>hold:</code> note is shown to the AI, when it's stopped.</p></div>
+<section class="s" id="what"><div class="in">
+<h2>One line does three things</h2>
+<div class="three">
+<div><h3>It reminds you</h3><p class="slipn">check the total when tax is 0</p><p>Write any thought you'd lose by tomorrow. It comes back word for word, with a list of what changed in the project since.</p></div>
+<div><h3>It makes your AI wait</h3><p class="slipn">hold: don't publish until Ana approves the prices</p><p>Start the line with <code>hold:</code> and the AI is stopped when it tries to publish: <code>git push</code>, a merge, <code>npm publish</code> or a deploy. Clear the note to let it go on. It's a brake, not a lock: <a href="#honest">see the limits</a>.</p></div>
+<div><h3>It takes you back</h3><p class="slipn">1. shop: check the total<br>2. website: try the smaller font</p><p>Lost track of which chat was which? Get one list of your notes from all five tools. In a terminal, pick a number, and that same chat opens again.</p></div>
 </div>
 </div></section>
 
 <section class="s" id="different"><div class="in">
-<h2>Why not just use a notes app?</h2>
-<p class="sub">A notes app keeps your words. It doesn't know which of your AI sessions they belong to, and your AI can't see them, let alone obey them. This note is tied to the work.</p>
-<div class="three">
-<div><h3>It takes you back</h3><pre>$ park list
-1. ~/shop · 3 hours ago · Claude Code
-     <span class="hl">check the total when tax is 0</span>
-   2 new commits since
-
-2. ~/website · 1 day ago · Codex
-     <span class="hl">try the smaller font</span>
-
-$ park back 1
-Opening your Claude Code session</pre><p>One list of loose ends across five tools, in your words instead of made-up titles. Pick a number and you're in that conversation again.</p></div>
-<div><h3>It holds your AI</h3><pre>&gt; /parking-note:park hold:
-    not before Ana says yes
-
-  AI: git push
-  <span class="hl">On hold by the person's parking
-  note: "not before Ana says yes"</span>
-
-&gt; /parking-note:park done</pre><p>A rule in a memory file is advice, and the AI can miss it. A hold stops the command when the AI tries to push, merge, publish or deploy, until you clear the note.</p></div>
-<div><h3>It tells you what moved</h3><pre>You parked this 3 hours ago on main:
-    <span class="hl">check the total when tax is 0</span>
-  2 new commits:
-    - Add tax table for 2027
-    - Fix rounding in cart total
-  2 files changed</pre><p>The note comes up by itself in most tools when you return, compared with git as it is now.</p></div>
-</div>
-<div class="wide"><table class="cmp"><thead><tr><th></th><th scope="col">Notes app</th><th scope="col">Session list</th><th scope="col">AI memory file</th><th scope="col">Parking note</th></tr></thead><tbody>
-<tr><th scope="row">Your own words</th><td>Yes</td><td>Only if you name it</td><td>Yes, for the AI</td><td>Yes</td></tr>
-<tr><th scope="row">Opens the right session</th><td>No</td><td>Yes, in its own tool</td><td>No</td><td>Yes, in five tools</td></tr>
-<tr><th scope="row">Shows what changed since</th><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
-<tr><th scope="row">Can stop the AI</th><td>No</td><td>No</td><td>Asks it to</td><td>Yes, with <code>hold:</code></td></tr>
+<h2>Doesn't my AI tool already do this?</h2>
+<p class="sub">Partly. If you only want your last chat back, your tool is enough. This is what the note adds.</p>
+<div class="wide"><table class="cmp"><thead><tr><th scope="col">Your tool already has</th><th scope="col">What it does</th><th scope="col">What the note adds</th></tr></thead><tbody>
+<tr><th scope="row">Reopening old chats</th><td>Brings back the whole conversation, in that one tool. You read it again to find your place.</td><td>One line on what you meant to do next, and one list across five tools.</td></tr>
+<tr><th scope="row">A memory or rules file</th><td>Gives the AI advice. It can miss it or forget it.</td><td>A <code>hold:</code> doesn't rely on the AI remembering. The command is refused.</td></tr>
+<tr><th scope="row">Asking for permission</th><td>Asks at each step, or follows rules you set up for always.</td><td>You could write a rule too. This is one line, for this one time, with the reason in your words. It's gone when you clear it.</td></tr>
 </tbody></table></div>
-<div class="queue"><h3>And queued messages?</h3>
-<p class="sub">A queued message tells the AI what to do next, and it runs once the current step or task ends. A parking note tells <em>you</em> where you left off, whenever you come back. If you already know the next instruction, queue it. If the next step is your own decision, park it.</p></div>
+<p class="sub"><strong>And a notes app?</strong> It keeps your words, but in another place. It can't open the right chat, show what changed, or stop the AI.</p>
+<p class="sub"><strong>And a queued message?</strong> That tells the AI what to do next. A note tells you where you were, even days later.</p>
 </div></section>
 
 <section class="s" id="how"><div class="in">
-<h2>How it works</h2>
-<p class="sub">A small command called <code>park</code>, plus a hook in each coding tool that runs it for you.</p>
+<h2>You do this, it does that</h2>
+<p class="sub">You type these in the same box where you talk to the AI. This is Claude Code; <a href="#install">the other tools</a> are nearly the same.</p>
 <ol class="steps">
-<li><div><h3>You leave one line</h3><p>In Claude Code, for example, type <code>/parking-note:park</code> and your line.</p></div><pre>/parking-note:park don't merge yet: check the total when tax is 0</pre></li>
-<li><div><h3>The hook catches it</h3><p>It stops the message before the model sees it, and saves your line with the current commit and branch in a plain text file on your computer.</p></div><pre>Parked. You will see this when you come back:
-    <span class="hl">don't merge yet: check the total when tax is 0</span></pre></li>
-<li><div><h3>You come back</h3><p>Start or resume a session in that project. The note appears, compared with git as it is now. It stays until you clear it with <code>/parking-note:park done</code>. Closed the session? <code>/parking-note:park back</code> gives you the command that opens it again.</p></div><pre>You parked this 15 hours ago on main:
-    <span class="hl">don't merge yet: check the total when tax is 0</span>
-  2 new commits:
-    - Add tax table for 2027
-    - Fix rounding in cart total
-  2 files changed: src/cart.js, src/login.js</pre></li>
+<li><div><h3>You leave a note</h3><pre>/parking-note:park hold: don't publish until Ana approves the prices</pre></div><div><h3>It saves your line</h3><p>It answers "Parked". Your line goes into a file on your computer. It isn't sent to the AI as a message.</p></div></li>
+<li><div><h3>You give the AI its job, and go</h3><p>Leave the note first. If the AI is already busy, your line may wait until it's done.</p></div><div><h3>It keeps watch</h3><p>If the AI tries to publish, the command is refused and the AI is shown your note. Without <code>hold:</code> it's only a reminder, and nothing is stopped.</p></div></li>
+<li><div><h3>You come back</h3><p>Open the project again, today or next week.</p></div><div><h3>It shows your note</h3><p>Your exact words, how long you were away, and what changed. In Copilot CLI you ask for it with <code>/parking-note:park</code>.</p></div></li>
+<li><div><h3>You're done with it</h3><pre>/parking-note:park done</pre></div><div><h3>It clears the note</h3><p>The AI can publish again.</p></div></li>
 </ol>
+<h3 class="see">See it move</h3>
+<p class="sub">The same story on a developer's screen. There, publishing is called <code>git push</code>. Type your own note to try it.</p>
+<div class="demo">
+<noscript><style>.stage,.steps4,.demo form{display:none!important}</style><img src="demo.gif" alt="" width="760" height="455" style="display:block;width:100%;height:auto"></noscript>
+<div class="stage" id="stage" aria-hidden="true">
+<div class="win" id="win"><div class="bar"><i></i><i></i><i></i><b id="where">Claude Code</b></div><div class="screen"><div class="lines" id="lines"></div></div></div>
+<div class="night" id="night"><span>Two days later</span></div>
+<div class="gate" id="gate"><div class="arm" id="arm"><div class="slip" id="slip"><small>on hold</small><span></span></div></div><div class="post"></div></div>
+<p class="say" id="say"></p>
+</div>
+<p class="vh">In this demo, a person leaves the note "hold: don't publish until Ana approves the prices". Their AI finishes the work and tries to push. Parking note stops the push. Two days later, park list shows the note, and park back 1 opens the same session again. The person clears the note, and the push goes through.</p>
+<div class="steps4" id="chapters"><button type="button" id="play">Pause</button><button type="button" data-at="0">1. Leave a line</button><button type="button" data-at="1">2. The AI is stopped</button><button type="button" data-at="2">3. Go back</button><button type="button" data-at="3">4. Let it go</button></div>
+<form id="try"><label for="line">Type your own note<input id="line" maxlength="60" autocomplete="off" value="don't publish until Ana approves the prices"></label><button class="btn main" type="submit">Park it</button></form>
+<p class="cap">A drawn demo with a made-up project, shortened. What you type stays in your browser.</p>
+</div>
 </div></section>
 
 <section class="s" id="install"><div class="in">
@@ -294,6 +296,7 @@ Opening your Claude Code session</pre><p>One list of loose ends across five tool
 </ul></div>
 <div><h3>The limits</h3><ul>
 <li><code>hold:</code> is a brake, not a lock. It reads the command your AI wants to run, so a script that pushes inside can get past it. It doesn't stop you, Cursor, or another copy of the project.</li>
+<li>Leave the note before you give the AI its next job. While it works, the tool may hold your line back, and nothing is stopped until you see "Parked". In a hurry, <code>park 'hold: ...'</code> in a terminal in that project saves at once.</li>
 <li><code>park back</code> needs a note that was left inside one of the five tools. The tool must still have the session, and options you started it with aren't kept.</li>
 <li>It isn't tested on Windows, and <code>park install</code> refuses there.</li>
 <li>ChatGPT, claude.ai and Glean only take servers hosted online, so they aren't supported.</li>
@@ -330,26 +333,93 @@ $('#theme').onclick = () => {
   document.documentElement.dataset.theme = t;
   try { localStorage.setItem('theme', t); } catch {}
 };
-// Demo. The person's words only ever go in as text.
-const term = $('#term');
-const put = (text, cls) => { const e = document.createElement('span'); if (cls) e.className = cls; e.textContent = text; term.append(e); };
-let later;
-function saved(line) {
-  term.textContent = ''; put('> /parking-note:park ' + line + '\n\n', 'd');
-  put('Parked. You will see this when you come back:\n    '); put(line, 'hl'); put('\n');
+// Demo. draw(ms) paints any moment, so it can be paused, jumped to and filmed.
+// The person's words only ever go in as text.
+let words = $('#line').value;
+const T = { gate: 5700, night: 9800, list: 11300, open: 16000, done: 18700, lift: 20300, end: 25500 };
+const CHAPTERS = [0, 4300, T.night, T.done - 300];
+const SAY = [[0, 'You leave one line before you go.'], [3900, 'Your AI finishes, and tries to push.'], [T.gate + 100, 'Stopped, by your own words.'], [T.night, ''], [T.list, 'Which session was it? They are all in one list.'], [13900, 'One command opens that exact session.'], [T.open + 300, 'Your words, and what changed since.'], [T.done, 'You clear the note.'], [T.lift, 'Now it can go.']];
+const cut = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
+// [from, class, text, typed for ms]. Three screens: before, the list, and the session opened again.
+const first = () => [
+  [500, 'you', '> /parking-note:park hold: ' + words, 2100],
+  [2900, '', 'Parked. You will see this when you come back:'], [2900, 'hl', words],
+  [2900, 'd', 'On hold: the AI is stopped when it tries to push…'],
+  [4000, '', '● The shop is ready. Publishing it now.'], [4900, '', '● Bash(git push origin main)'],
+  [T.gate, 'no', '  On hold by the person\'s parking note'], [7300, '', '● It\'s ready, but your note says to wait. I\'ll stop here.'],
+];
+const list = () => [
+  [T.list, 'you', '$ park list', 700],
+  [12300, '', '1. ~/shop · 2 days ago · Claude Code · ON HOLD'], [12300, 'hl', words], [12300, 'd', '   1 new commit since'], [12300, '', ' '],
+  [12300, '', '2. ~/website · 3 days ago · Codex'], [12300, 'hl', 'try the smaller font'], [12300, '', ' '],
+  [14000, 'you', '$ park back 1', 900], [15200, '', 'Opening your Claude Code session in ~/shop'],
+];
+const again = () => [
+  [T.open, 'd', '● Bash(git push origin main)'], [T.open, 'd', '● It\'s ready, but your note says to wait. I\'ll stop here.'], [T.open, '', ' '],
+  [T.open + 500, '', 'You parked this 2 days ago on main, ON HOLD:'], [T.open + 500, 'hl', words],
+  [T.open + 500, '', '  1 new commit:'], [T.open + 500, '', '    - New prices, approved by Ana'],
+  [T.done, 'you', '> /parking-note:park done', 1000], [20100, '', 'Cleared 1 note'],
+  [21100, 'you', '> push it', 500], [22200, '', '● Bash(git push origin main)'], [23000, 'yes', '  main -> main'],
+];
+const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+const drop = (x) => { x = Math.min(1, Math.max(0, x)); const y = 1 - x; return x < 0.55 ? (x / 0.55) ** 2 : 1 - Math.sin((x - 0.55) / 0.45 * Math.PI) * 0.09 * y * 2; };
+let painted = '';
+function draw(ms) {
+  const scene = ms < T.night + 700 ? 0 : ms < T.open ? 1 : 2;
+  const rows = [first, list, again][scene]().filter((r) => ms >= r[0]).map(([at, cls, text, typing]) => {
+    const n = typing ? Math.ceil(text.length * Math.min(1, (ms - at) / typing)) : text.length;
+    return [cls + (typing && n < text.length ? ' cur' : ''), text.slice(0, n)];
+  });
+  const key = JSON.stringify([scene, rows]);
+  if (key !== painted) {
+    painted = key;
+    $('#lines').replaceChildren(...rows.map(([cls, text]) => {
+      const p = document.createElement('p');
+      if (cls === 'hl') { const e = document.createElement('span'); e.className = 'hl'; e.textContent = text; p.append('    ', e); } else { p.className = cls; p.textContent = text; }
+      return p;
+    }));
+    $('#where').textContent = scene === 1 ? 'Terminal' : 'Claude Code · ~/shop';
+  }
+  const night = Math.min(ease((ms - T.night) / 500), 1 - ease((ms - T.night - 1100) / 400));
+  $('#night').style.opacity = night;
+  const pop = ease((ms - T.open) / 450);
+  $('#win').style.transform = scene === 2 && pop < 1 ? `scale(${0.86 + 0.14 * pop})` : '';
+  $('#win').style.opacity = scene === 2 ? 0.2 + 0.8 * pop : 1;
+  const down = scene === 1 ? 0 : scene === 0 ? drop((ms - T.gate) / 620) : ease((ms - T.open - 600) / 500) * (1 - ease((ms - T.lift) / 800));
+  $('#gate').style.visibility = scene === 1 || night > 0.98 ? 'hidden' : '';
+  // The text moves up to make room for the gate.
+  $('.screen').style.paddingBottom = `${66 + 102 * Math.min(1, Math.max(0, down))}px`;
+  $('#arm').style.transform = `rotate(${89 * (1 - down)}deg)`;
+  $('#slip').style.transform = `rotate(${-3 + (scene === 0 ? Math.sin((ms - T.gate) / 110) * 9 * Math.exp(-Math.max(0, ms - T.gate - 340) / 420) * (down > 0.5) : 0)}deg)`;
+  $('#slip').style.visibility = down > 0.02 ? '' : 'hidden';
+  $('.post').style.setProperty('--lamp', down > 0.5 ? '#ff7d66' : '#7fd6a4');
+  $('#say').textContent = SAY.filter((x) => ms >= x[0]).pop()[1];
+  const now = CHAPTERS.filter((x) => ms >= x).length - 1;
+  all('#chapters [data-at]').forEach((b, i) => { if (i === now) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
 }
-function back(line) {
-  put('\n15 hours later, in a new session\n\n', 'd');
-  put('You parked this 15 hours ago on main:\n    '); put(line, 'hl');
-  put('\n  2 new commits:\n    - Return 409 on duplicate webhook\n    - Fix rounding in cart total\n  2 files changed: src/cart.js, src/webhook.js');
+let at = 0, playing = false, seen = false, last = 0;
+function tick(now) {
+  if (!playing || !seen) return;
+  // The first frame can carry a time from just before last was set.
+  at += Math.min(100, Math.max(0, now - last)); last = now;
+  if (at >= T.end) at = 0;
+  draw(at); requestAnimationFrame(tick);
 }
-$('#try').onsubmit = (e) => {
-  e.preventDefault();
-  const line = $('#line').value.trim();
-  if (!line) { $('#line').focus(); return; }
-  clearTimeout(later); saved(line); later = setTimeout(() => back(line), 1100);
-};
-saved($('#line').value); back($('#line').value);
+function run(on) {
+  const was = playing && seen; playing = on;
+  $('#play').textContent = on ? 'Pause' : 'Play';
+  if (on && seen && !was) { last = performance.now(); requestAnimationFrame(tick); }
+}
+$('#play').onclick = () => run(!playing);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Without motion, a step shows its finished picture.
+const still = [3800, 9500, 18500, 25000];
+all('#chapters [data-at]').forEach((b, i) => { b.onclick = () => { at = calm ? still[i] : CHAPTERS[i]; draw(at); if (!calm) run(true); }; });
+function own() { words = cut($('#line').value.trim().replace(/^hold:\s*/i, '') || "don't publish until Ana approves the prices", 60); $('#slip span').textContent = words; painted = ''; }
+$('#try').onsubmit = (e) => { e.preventDefault(); own(); at = calm ? still[1] : 0; draw(at); if (!calm) run(true); $('#stage').scrollIntoView({ block: 'nearest' }); };
+own(); at = calm ? still[1] : 0; draw(at);
+run(!calm);
+new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && playing) { last = performance.now(); requestAnimationFrame(tick); } }, { threshold: 0.35 }).observe($('#stage'));
 // Tabs
 const tabs = all('[role=tab]');
 // Hidden from here, so that every tool's steps can be read without JavaScript.
