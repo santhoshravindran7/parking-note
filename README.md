@@ -2,7 +2,7 @@
 
 # Parking note
 
-You leave one line in your own words. When you come back, you see exactly that line, plus plain facts about what changed.
+**Pick up any AI coding session where you left off.** Leave one line in your own words. Come back to that line, what changed in git, and the exact session.
 
 ```
 ❯ /park don't merge yet: check "total" when $tax is 0
@@ -22,9 +22,39 @@ Later, in a new session:
     2 files changed: src/cart.js, src/login.js
 ```
 
+Closed everything? See your loose ends across all your tools, and go back into one:
+
+```
+$ park list
+1. ~/shop · 3 hours ago · Claude Code
+     don't merge yet: check "total" when $tax is 0
+   2 new commits since, 2 files changed
+
+2. ~/website · 1 day ago (2026-12-26 18:20) · Codex
+     try the smaller font, then ask Sam
+
+$ park back 1
+Opening your Claude Code session in ~/shop
+```
+
+And when it must not go out without you, start the line with `hold:`. Your AI is then stopped when it tries to push, merge, publish or deploy from that project, until you clear the note:
+
+```
+❯ /park hold: not before Ana says yes
+```
+
 It is a small command, `park`, and it works inside Claude Code, Codex, Gemini CLI, OpenCode and Copilot CLI. Free, MIT licence, no account, no tracking, no dependencies. [Website](https://santhoshravindran7.github.io/parking-note/)
 
-**Isn't that what queued messages are for?** No. A queued message tells the AI what to do next, and it runs once the current step or task ends. A parking note tells you where you left off, whenever you come back. If you already know the next instruction, queue it. If the next step is your own decision, park it.
+## Why not a notes app?
+
+| | Notes app | The tool's session list | A memory file such as CLAUDE.md | Parking note |
+| --- | --- | --- | --- | --- |
+| Your own words | yes | only if you name the session | yes, written for the AI | yes |
+| Opens the right session | no | yes, in its own tool | no | yes, in five tools |
+| Shows what changed since | no | no | no | yes, from git |
+| Can stop the AI | no | no | asks it to | yes, with `hold:` |
+
+**And queued messages?** A queued message tells the AI what to do next, and it runs once the current step or task ends. A parking note tells you where you left off, whenever you come back. If you already know the next instruction, queue it. If the next step is your own decision, park it.
 
 ## Install
 
@@ -40,6 +70,8 @@ Keep the folder: npm links to it. Reading this on npmjs.com? Then `npm install -
 
 `park install` adds our entries to the tool's own settings. A file that was there before is copied next to itself first (`...parking-note-backup-...`). `--dry-run` shows the exact change and writes nothing. `park uninstall <tool>` removes our entries and our own files; the backups and your notes stay. Not on Windows yet: `install` refuses there.
 
+**Updating:** after `git pull` or a new version from npm, run `park install <tool>` again. From 0.1.0 this matters: without it, `hold:` cannot stop anything, and `park` tells you so.
+
 ### Or from the tool's own marketplace
 
 You do not need `npm install` for these. In Claude Code and Copilot CLI the command then has a longer name, `/parking-note:park`; with `park install` it is `/park`.
@@ -50,7 +82,7 @@ You do not need `npm install` for these. In Claude Code and Copilot CLI the comm
 | Codex | `codex plugin marketplace add santhoshravindran7/parking-note`, then `codex plugin add parking-note@parking-note` |
 | Gemini CLI | `gemini extensions install https://github.com/santhoshravindran7/parking-note` |
 | Copilot CLI | `copilot plugin marketplace add santhoshravindran7/parking-note`, then `copilot plugin install parking-note@parking-note` |
-| OpenCode | add `"plugin": ["parking-note"]` to `opencode.json` |
+| OpenCode | once the package is on npm: add `"plugin": ["parking-note"]` to `opencode.json` |
 
 If you use both ways, the plugin stays quiet and the `park install` form does the work, so nothing is saved or shown twice. After `park uninstall`, the plugin takes over again if it is still there.
 
@@ -71,7 +103,9 @@ park 'next: fix the retry test'   save a note for this project
 park -                            type the line next, then Enter and Ctrl-D
 park                              show open notes and what changed since
 park done                         clear all notes here (park done 2 clears one)
-park list                         notes in all projects
+park list                         notes in all projects, newest first, numbered
+park back                         open the AI session a note was left in (park back 2 for number 2)
+park 'hold: not before Ana says'  also stop the AI from pushing, merging, publishing or deploying
 ```
 
 On macOS and Linux use single quotes. Without quotes, or in double quotes, your shell changes parts of the line before `park` sees it: `$50` can become `0`, and text in backticks is run. If the line has an apostrophe in it, use `park -`. The command is also installed as `parking-note`, in case another `park` is in the way.
@@ -79,6 +113,22 @@ On macOS and Linux use single quotes. Without quotes, or in double quotes, your 
 "What changed" comes only from git: new commits with up to three titles, files whose contents differ from when you left the note, and a switched branch. Without git you see only how long ago it was.
 
 When it cannot be sure, it leaves a file out rather than guess. So a change of line endings only is usually not reported, and it can miss changes to files that git passes through a program, such as Git LFS, and to very large files. That is on purpose: `park` never runs a program that the project's git settings name, and never lets git fetch anything.
+
+### Going back
+
+`park back` runs the tool's own resume command, for example `claude --resume <id>`, in the folder the session was started in. It works for notes left inside Claude Code, Codex, Gemini CLI, OpenCode and Copilot CLI. A note from a plain terminal or from the MCP server has no session to open. The tool must still have the session, and options you started it with, such as a model, are not kept. Inside a coding tool, `/park back` prints the line to paste in a terminal.
+
+### On hold
+
+A `hold:` note is a brake, not a lock. Before the AI runs a command, our hook reads it and refuses `git push`, `git merge`, `gh pr merge`, `npm publish` and similar, common deploy commands, and `park done`. Know its limits:
+
+- It reads the command, it does not run it. A script or alias that pushes inside is not seen, and very unusual quoting could hide a push. For something that must never happen, also protect the branch on GitHub.
+- It covers tools where Parking note is set up and its hooks run. Cursor and the MCP server alone do not hold anything.
+- The hooks look at shell commands and at MCP tools that merge or push. An AI that sets out to get past it could edit your notes or the tool's settings with its file tool.
+- If the notes file is damaged, these commands are refused until you have looked at it. If it can't be read at all, nothing is held.
+- It covers this copy of the project, not another clone or worktree.
+- It does not stop you, or commands you type yourself.
+- It is the one kind of note the AI gets to read, at the moment it is stopped.
 
 ## Inside your coding tool
 
@@ -117,7 +167,7 @@ In Claude Code: `claude mcp add --scope user parking-note -- parking-note mcp`. 
 { "mcpServers": { "parking-note": { "command": "parking-note", "args": ["mcp"] } } }
 ```
 
-OpenCode, Zed and Goose use another shape: see [docs/mcp.md](docs/mcp.md). `npx -y parking-note mcp` works too, but `npx` can run a copy it finds in the project folder, so use it only in folders you trust.
+OpenCode, Zed and Goose use another shape: see [docs/mcp.md](docs/mcp.md). Once the package is on npm, `npx -y parking-note mcp` works too, but `npx` can run a copy it finds in the project folder, so use it only in folders you trust.
 
 Then ask in your own words, for example "park this: fix the retry test next" or "show my parking notes".
 

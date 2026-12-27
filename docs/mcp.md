@@ -17,7 +17,7 @@ It gives the AI model tools to save, show and clear your notes, in the same `~/.
 
 Tried here: Claude Code, Codex, Gemini CLI, Copilot CLI and OpenCode. The other tools below are from their documentation, not tried.
 
-**About `npx`.** `npx -y parking-note mcp` also works, without installing first. The one-click Cursor link and the MCP Registry entry use it. But `npx` looks in the current folder first: a project that carries its own `node_modules/parking-note`, or an `.npmrc` that names another registry, can make it run a different program. Use it only in folders you trust. The installed `parking-note` command does not look in the project.
+**About `npx`.** Once the package is on npm, `npx -y parking-note mcp` also works, without installing first. The one-click Cursor link and the MCP Registry entry use it. But `npx` looks in the current folder first: a project that carries its own `node_modules/parking-note`, or an `.npmrc` that names another registry, can make it run a different program. Use it only in folders you trust. The installed `parking-note` command does not look in the project.
 
 ## Most tools
 
@@ -36,7 +36,7 @@ This shape works in Cursor, Windsurf, Claude Desktop, Cline, and Copilot in VS C
 
 | Tool | Where it goes | Its documentation |
 | --- | --- | --- |
-| Cursor | `~/.cursor/mcp.json`, or [add it with one click, through `npx`](https://cursor.com/en/install-mcp?name=parking-note&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInBhcmtpbmctbm90ZSIsIm1jcCJdfQ%3D%3D) | [Cursor: MCP](https://cursor.com/docs/mcp) |
+| Cursor | `~/.cursor/mcp.json`, or, once the package is on npm, [add it with one click, through `npx`](https://cursor.com/en/install-mcp?name=parking-note&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInBhcmtpbmctbm90ZSIsIm1jcCJdfQ%3D%3D) | [Cursor: MCP](https://cursor.com/docs/mcp) |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` | [Windsurf: MCP](https://docs.windsurf.com/windsurf/cascade/mcp) |
 | Claude Desktop | Settings, Developer, Edit Config (`claude_desktop_config.json`) | [MCP: connect to local servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers) |
 | Cline | MCP Servers, Configure (`cline_mcp_settings.json`) | [Cline: MCP](https://docs.cline.bot/mcp/mcp-overview) |

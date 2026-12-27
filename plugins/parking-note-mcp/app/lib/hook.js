@@ -7,21 +7,24 @@ const MAX_CHARS = 3000;
 const STDIN_WAIT_MS = 2000;
 
 const message = (text) => ({ systemMessage: text });
+const deny = (text) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: text } });
 const TOOLS = {
   claude: {
     start: message,
+    refuse: deny,
     stop: (text) => ({ decision: 'block', reason: text, hookSpecificOutput: { hookEventName: 'UserPromptExpansion', suppressOriginalPrompt: true } }),
     words: (j) => (/^(?:parking-note:)?park$/.test(j.command_name) ? String(j.command_args || '') : null),
   },
-  codex: { start: message, stop: (text) => ({ decision: 'block', reason: text }), words: (j) => typed(j.prompt) },
-  gemini: { start: message, stop: (text) => ({ decision: 'deny', reason: text }), words: (j) => typed(j.prompt) },
-  cursor: { start: (text) => ({ user_message: text }), stop: (text) => ({ continue: false, user_message: text }), words: (j) => typed(j.prompt) },
+  codex: { start: message, refuse: deny, stop: (text) => ({ decision: 'block', reason: text }), words: (j) => typed(j.prompt) },
+  gemini: { start: message, refuse: (text) => ({ decision: 'deny', reason: text, systemMessage: text.split('. Do not')[0] }), stop: (text) => ({ decision: 'deny', reason: text }), words: (j) => typed(j.prompt) },
+  cursor: { start: (text) => ({ user_message: text }), refuse: () => null, stop: (text) => ({ continue: false, user_message: text }), words: (j) => typed(j.prompt) },
   // Our own small plugin file reads this one.
-  opencode: { start: (text) => ({ message: text }), stop: (text) => ({ message: text }), words: (j) => (typeof j.arguments === 'string' ? j.arguments : null) },
+  opencode: { start: (text) => ({ message: text }), refuse: (text) => ({ message: text }), stop: (text) => ({ message: text }), words: (j) => (typeof j.arguments === 'string' ? j.arguments : null) },
   // Copilot shows a start note only for a failing hook (exit code 2), which we never do.
-  copilot: { start: () => null, stop: (text) => ({ decision: 'block', reason: text }), words: (j) => skillWords(j.prompt) },
+  copilot: { start: () => null, refuse: (text) => ({ permissionDecision: 'deny', permissionDecisionReason: text }), stop: (text) => ({ decision: 'block', reason: text }), words: (j) => skillWords(j.prompt) },
 };
 const START = ['sessionstart', 'start'];
+const HOLD = ['hold'];
 const ACTIVITY = ['activity'];
 const AWAY_MS = Number(process.env.PARKING_NOTE_AWAY_MS) || 30 * 60 * 1000;
 const PROMPT = ['prompt', 'userpromptexpansion', 'userpromptsubmit', 'userpromptsubmitted', 'beforeagent', 'beforesubmitprompt'];
@@ -60,11 +63,17 @@ function projectDir(j) {
   return cwd;
 }
 
-function answer(tool, event, input) {
+function answer(tool, event, input, via) {
   const t = Object.prototype.hasOwnProperty.call(TOOLS, tool) ? TOOLS[tool] : null;
   const ev = String(event || '').toLowerCase().replace(/[^a-z]/g, '');
   if (!t || !input || typeof input !== 'object') return null;
   const mark = (o) => require('./seen').mark(input.session_id, o);
+  // The AI wants to run a command. Say no only when a note is on hold.
+  if (HOLD.includes(ev)) {
+    const dirs = [projectDir(input), ...(typeof input.cwd === 'string' && input.cwd ? [input.cwd] : [])];
+    const text = require('./hold').refusal(dirs, input.tool_name ?? input.toolName, input.tool_input ?? input.toolArgs);
+    return text && t.refuse(text);
+  }
   if (START.includes(ev)) {
     // Claude Code also calls this after /clear (a new session id: you are here) and
     // after it shortens a long chat, which can happen while you are away.
@@ -92,7 +101,7 @@ function answer(tool, event, input) {
     }
     // The person typed our command, so always answer and never let it reach the model.
     try {
-      const text = command(tool, words, projectDir(input), commandName(tool, input));
+      const text = command(tool, words, projectDir(input), commandName(tool, input), sessionOf(tool, input), via === 'plugin' || require('./install').isSetUp(tool, 'hold'));
       mark(); // parked or read here, so the person is here
       return t.stop(text);
     } catch (e) {
@@ -114,17 +123,22 @@ function commandName(tool, j) {
   return long ? '/parking-note:park' : '/park';
 }
 
-function command(tool, words, cwd, typeThis) {
+// A session is opened again from the folder it was started in, not from the project's top folder.
+const sessionOf = (tool, input) => require('./back').sessionOf(tool, input, require('./store').real(process.env.CLAUDE_PROJECT_DIR || projectDir(input)));
+
+function command(tool, words, cwd, typeThis, session, holds) {
   const actions = require('./actions');
   const w = words.trim();
   if (w === '') return actions.show(cwd, { mode: 'hook', maxChars: MAX_CHARS }).message;
-  if (w === 'list') return actions.list().message;
+  const back = require('./back');
+  if (w === 'list') return back.board().message;
+  if (back.words(w)) return back.tell(cwd, back.words(w).number).message;
   const clear = actions.doneWords(w);
   if (clear) return actions.done(cwd, clear.number).message;
   const any = /^\s*--anyway\s/.exec(words);
   const lit = /^\s*--\s(?=\s*(\S[^]*))/.exec(words);
-  const cut = any || (lit && (lit[1].trim() === 'list' || actions.doneWords(lit[1].trim())) ? lit : null);
-  return actions.save(cwd, cut ? words.slice(cut[0].length) : words, { tool, anyway: !!any, mode: 'hook', typeThis }).message;
+  const cut = any || (lit && (lit[1].trim() === 'list' || actions.doneWords(lit[1].trim()) || back.words(lit[1].trim()) || require('./hold').words(lit[1]) !== null) ? lit : null);
+  return actions.save(cwd, cut ? words.slice(cut[0].length) : words, { tool, anyway: !!any, mode: 'hook', typeThis, session, holds, literal: !!cut && !any }).message;
 }
 
 // Typed for us, but we could not read it. Without an answer the tool would send the line
@@ -145,7 +159,7 @@ function isCall(argv, atTerminal) {
   // A tool this version does not know, still set up by another version: stay silent, save nothing.
   if (!Object.prototype.hasOwnProperty.call(TOOLS, tool)) return !atTerminal && event === 'session-start';
   const ev = event.toLowerCase().replace(/[^a-z]/g, '');
-  return !atTerminal || [...START, ...ACTIVITY, ...PROMPT].includes(ev);
+  return !atTerminal || [...START, ...ACTIVITY, ...HOLD, ...PROMPT].includes(ev);
 }
 
 function readInput(done) {
@@ -164,9 +178,9 @@ function readInput(done) {
 
 // Called by a plugin while "park install" also set this tool up: that one answers.
 // Only Claude Code's /parking-note:park reaches the plugin alone.
-function answeredElsewhere(tool, input) {
+function answeredElsewhere(tool, event, input) {
   if (tool === 'claude' && input && /^parking-note:/.test(input.command_name)) return false;
-  return require('./install').isSetUp(tool);
+  return require('./install').isSetUp(tool, HOLD.includes(event) ? event : undefined);
 }
 
 function main(tool, event, via) {
@@ -177,8 +191,8 @@ function main(tool, event, via) {
     let out = null;
     let input = null;
     try { input = JSON.parse(raw); } catch { /* cut off or empty */ }
-    if (via === 'plugin' && answeredElsewhere(tool, input)) return;
-    try { out = answer(tool, event, input) || unread(tool, event, raw, input); } catch { /* never break the host tool */ }
+    if (via === 'plugin' && answeredElsewhere(tool, event, input)) return;
+    try { out = answer(tool, event, input, via) || unread(tool, event, raw, input); } catch { /* never break the host tool */ }
     if (out) process.stdout.write(JSON.stringify(out) + '\n');
   });
 }

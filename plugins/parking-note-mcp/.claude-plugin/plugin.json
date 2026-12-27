@@ -1,6 +1,6 @@
 {
   "name": "parking-note-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tools for the model to save, show and clear your one-line notes. The model sees the line; it does not appear by itself.",
   "author": {
     "name": "Santhosh Kumar Ravindran",

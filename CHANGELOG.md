@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- `park back`: opens the AI session a note was left in, in its own folder. Claude Code, Codex, Gemini CLI, OpenCode and Copilot CLI.
+- `hold:` at the start of a note stops the AI from pushing, merging, publishing or deploying from that project until you clear the note.
+- `park list` shows notes from all projects, newest first, numbered, with the tool and what changed since.
+- `park install` adds one more hook. Run it again after updating. Codex asks you to review the new hook.
+
 ## 0.1.0
 
 First public version.
