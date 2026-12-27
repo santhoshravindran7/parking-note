@@ -1,0 +1,3 @@
+# parking-note:managed-file
+description = "Leave yourself one line, word for word"
+prompt = "parking-note-save: {{args}}\n[parking-note: end of the line]\nThe parking note hook did not run, so nothing was saved. Tell the user exactly that in one sentence, and that they can type this in a terminal instead: park 'their line'. Do nothing else."
