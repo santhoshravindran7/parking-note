@@ -189,7 +189,7 @@ footer a{padding:6px 0}
 <ol class="story">
 <li><h2><b>Friday, 6 pm</b> You have to go</h2>
 <div class="pic"><p class="who">You type a note</p><p class="slipn"><i class="eyes"></i>hold: don't publish until Ana approves the prices</p></div>
-<p>An AI is building your online shop. It's not done, so you leave it running.</p></li>
+<p>An AI is building your online shop. You leave the note, ask it to finish the job, and go.</p></li>
 <li><h2><b>7 pm</b> The AI finishes</h2>
 <div class="pic"><p class="who">Your AI</p><p class="bub">The shop is ready. Publishing it now.</p><p class="load"><i></i></p></div>
 <p>It doesn't know about Ana. It would put the wrong prices online.</p></li>
@@ -230,7 +230,7 @@ footer a{padding:6px 0}
 <p class="sub">You type these in the same box where you talk to the AI. This is Claude Code; <a href="#install">the other tools</a> are nearly the same.</p>
 <ol class="steps">
 <li><div><h3>You leave a note</h3><pre>/parking-note:park hold: don't publish until Ana approves the prices</pre></div><div><h3>It saves your line</h3><p>It answers "Parked". Your line goes into a file on your computer. It isn't sent to the AI as a message.</p></div></li>
-<li><div><h3>You go</h3><p>Close the laptop, or let the AI keep working.</p></div><div><h3>It keeps watch</h3><p>If the AI tries to publish, the command is refused and the AI is shown your note. Without <code>hold:</code> it's only a reminder, and nothing is stopped.</p></div></li>
+<li><div><h3>You give the AI its job, and go</h3><p>Leave the note first. If the AI is already busy, your line may wait until it's done.</p></div><div><h3>It keeps watch</h3><p>If the AI tries to publish, the command is refused and the AI is shown your note. Without <code>hold:</code> it's only a reminder, and nothing is stopped.</p></div></li>
 <li><div><h3>You come back</h3><p>Open the project again, today or next week.</p></div><div><h3>It shows your note</h3><p>Your exact words, how long you were away, and what changed. In Copilot CLI you ask for it with <code>/parking-note:park</code>.</p></div></li>
 <li><div><h3>You're done with it</h3><pre>/parking-note:park done</pre></div><div><h3>It clears the note</h3><p>The AI can publish again.</p></div></li>
 </ol>
@@ -296,6 +296,7 @@ footer a{padding:6px 0}
 </ul></div>
 <div><h3>The limits</h3><ul>
 <li><code>hold:</code> is a brake, not a lock. It reads the command your AI wants to run, so a script that pushes inside can get past it. It doesn't stop you, Cursor, or another copy of the project.</li>
+<li>Leave the note before you give the AI its next job. While it works, the tool may hold your line back, and nothing is stopped until you see "Parked". In a hurry, <code>park 'hold: ...'</code> in a terminal in that project saves at once.</li>
 <li><code>park back</code> needs a note that was left inside one of the five tools. The tool must still have the session, and options you started it with aren't kept.</li>
 <li>It isn't tested on Windows, and <code>park install</code> refuses there.</li>
 <li>ChatGPT, claude.ai and Glean only take servers hosted online, so they aren't supported.</li>

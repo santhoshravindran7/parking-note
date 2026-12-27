@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| **Friday, 6 pm.** You have to go. | You type `hold: don't publish until Ana approves the prices` and leave the AI running. |
+| **Friday, 6 pm.** You have to go. | You leave the note `hold: don't publish until Ana approves the prices`, ask the AI to finish the job, and go. |
 | **7 pm.** The AI finishes and runs `git push`. | It's refused. The AI is shown your note, and stops there. |
 | **Monday, 9 am.** You open the project. | Your note is there: when you left it, and what changed since. You clear it, and the push can go through. |
 
@@ -104,6 +104,7 @@ When it cannot be sure, it leaves a file out rather than guess. So a change of l
 A `hold:` note is a brake, not a lock. Before the AI runs a command, our hook reads it and refuses `git push`, `git merge`, `gh pr merge`, `npm publish` and similar, common deploy commands, and `park done`. Know its limits:
 
 - It reads the command, it does not run it. A script or alias that pushes inside is not seen, and very unusual quoting could hide a push. For something that must never happen, also protect the branch on GitHub.
+- Leave the note before you give the AI its next job. A tool that is busy may queue your line, and nothing is on hold until you see "Parked". `park 'hold: ...'` in a terminal in that project saves at once.
 - It covers tools where Parking note is set up and its hooks run. Cursor and the MCP server alone do not hold anything.
 - The hooks look at shell commands and at MCP tools that merge or push. An AI that sets out to get past it could edit your notes or the tool's settings with its file tool.
 - If the notes file is damaged, these commands are refused until you have looked at it. If it can't be read at all, nothing is held.
