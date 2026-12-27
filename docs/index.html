@@ -192,10 +192,10 @@ footer a{padding:6px 0}
 <h2>How it works</h2>
 <p class="sub">A small command called <code>park</code>, plus a hook in each coding tool that runs it for you.</p>
 <ol class="steps">
-<li><div><h3>You leave one line</h3><p>In Claude Code, for example, type <code>/park</code> and your line.</p></div><pre>/park don't merge yet: check the total when tax is 0</pre></li>
+<li><div><h3>You leave one line</h3><p>In Claude Code, for example, type <code>/parking-note:park</code> and your line.</p></div><pre>/parking-note:park don't merge yet: check the total when tax is 0</pre></li>
 <li><div><h3>The hook catches it</h3><p>It stops the message before the model sees it, and saves your line with the current commit and branch in a plain text file on your computer.</p></div><pre>Parked. You will see this when you come back:
     <span class="hl">don't merge yet: check the total when tax is 0</span></pre></li>
-<li><div><h3>You come back</h3><p>Start or resume a session in that project. The note appears, compared with git as it is now. It stays until you run <code>park done</code>.</p></div><pre>You parked this 15 hours ago on main:
+<li><div><h3>You come back</h3><p>Start or resume a session in that project. The note appears, compared with git as it is now. It stays until you clear it with <code>/parking-note:park done</code>.</p></div><pre>You parked this 15 hours ago on main:
     <span class="hl">don't merge yet: check the total when tax is 0</span>
   2 new commits:
     - Add tax table for 2027
@@ -212,21 +212,22 @@ footer a{padding:6px 0}
 </div>
 <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><div><p class="lab">In Claude Code</p><div class="cmd"><code>/plugin install parking-note --marketplace santhoshravindran7/parking-note</code></div></div>
 <dl class="use"><dt>To leave a note</dt><dd><code>/parking-note:park your line</code></dd><dt>When you come back</dt><dd>It shows by itself when you start or resume, and after 30 minutes away in an open session.</dd></dl></div>
-<div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div><p class="lab">In a terminal</p><div class="cmd"><code>codex plugin marketplace add santhoshravindran7/parking-note</code></div><div class="cmd"><code>codex plugin add parking-note@parking-note</code></div></div>
+<div class="panel" role="tabpanel" id="p2" aria-labelledby="t2"><div><p class="lab">In a terminal</p><div class="cmd"><code>codex plugin marketplace add santhoshravindran7/parking-note</code></div><div class="cmd"><code>codex plugin add parking-note@parking-note</code></div></div>
 <div><dl class="use"><dt>To leave a note</dt><dd><code>park: your line</code></dd><dt>When you come back</dt><dd>It shows with your first message.</dd></dl><p class="warn" style="margin-top:18px">Codex asks if you trust the hooks. Until you say yes, your line goes to the model and isn't saved.</p></div></div>
-<div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div><p class="lab">In a terminal</p><div class="cmd"><code>gemini extensions install https://github.com/santhoshravindran7/parking-note</code></div></div>
+<div class="panel" role="tabpanel" id="p3" aria-labelledby="t3"><div><p class="lab">In a terminal</p><div class="cmd"><code>gemini extensions install https://github.com/santhoshravindran7/parking-note</code></div></div>
 <div><dl class="use"><dt>To leave a note</dt><dd><code>/park your line</code></dd><dt>When you come back</dt><dd>It shows by itself at start.</dd></dl><p class="warn" style="margin-top:18px">In a folder you told Gemini not to trust, the line goes to the model and isn't saved.</p></div></div>
-<div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div><p class="lab">In a terminal</p><div class="cmd"><code>copilot plugin marketplace add santhoshravindran7/parking-note</code></div><div class="cmd"><code>copilot plugin install parking-note@parking-note</code></div></div>
+<div class="panel" role="tabpanel" id="p4" aria-labelledby="t4"><div><p class="lab">In a terminal</p><div class="cmd"><code>copilot plugin marketplace add santhoshravindran7/parking-note</code></div><div class="cmd"><code>copilot plugin install parking-note@parking-note</code></div></div>
 <dl class="use"><dt>To leave a note</dt><dd><code>/parking-note:park your line</code></dd><dt>When you come back</dt><dd>Copilot can't show it by itself. Type <code>/parking-note:park</code> to see it.</dd></dl></div>
-<div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden><div><p class="lab">In a terminal</p><div class="cmd"><code>npm install -g github:santhoshravindran7/parking-note</code></div><div class="cmd"><code>park install opencode</code></div></div>
+<div class="panel" role="tabpanel" id="p5" aria-labelledby="t5"><div><p class="lab">In a terminal</p><div class="cmd"><code>git clone https://github.com/santhoshravindran7/parking-note</code></div><div class="cmd"><code>npm install -g ./parking-note</code></div><p class="lab">Keep the folder: npm links to it.</p><div class="cmd"><code>park install opencode</code></div></div>
 <dl class="use"><dt>To leave a note</dt><dd><code>/park your line</code></dd><dt>When you come back</dt><dd>It shows as a pop-up at launch.</dd></dl></div>
-<div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden><div><p class="lab">In a terminal</p><div class="cmd"><code>npm install -g github:santhoshravindran7/parking-note</code></div><p class="lab">Then add the MCP server to your tool's settings</p><div class="cmd"><code>{ "mcpServers": { "parking-note": { "command": "parking-note", "args": ["mcp"] } } }</code></div><p class="lab"><a href="https://github.com/santhoshravindran7/parking-note/blob/main/docs/mcp.md">Settings for Cursor, VS Code, Windsurf, Zed and more</a></p></div>
+<div class="panel" role="tabpanel" id="p6" aria-labelledby="t6"><div><p class="lab">In a terminal</p><div class="cmd"><code>git clone https://github.com/santhoshravindran7/parking-note</code></div><div class="cmd"><code>npm install -g ./parking-note</code></div><p class="lab">Keep the folder: npm links to it.</p><p class="lab">Then add the MCP server to your tool's settings</p><div class="cmd"><code>{ "mcpServers": { "parking-note": { "command": "parking-note", "args": ["mcp"] } } }</code></div><p class="lab"><a href="https://github.com/santhoshravindran7/parking-note/blob/main/docs/mcp.md">Settings for Cursor, VS Code, Windsurf, Zed and more</a></p></div>
 <div><dl class="use"><dt>To leave a note</dt><dd>Ask: "park this: fix the retry test next"</dd><dt>When you come back</dt><dd>Ask: "show my parking notes"</dd></dl><p class="warn" style="margin-top:18px">With MCP the AI model handles your line, so it sees it. The hooks in the other tabs keep it from the model.</p></div></div>
-<div class="panel" role="tabpanel" id="p7" aria-labelledby="t7" hidden><div><p class="lab">In a terminal</p><div class="cmd"><code>npm install -g github:santhoshravindran7/parking-note</code></div></div>
+<div class="panel" role="tabpanel" id="p7" aria-labelledby="t7"><div><p class="lab">In a terminal</p><div class="cmd"><code>git clone https://github.com/santhoshravindran7/parking-note</code></div><div class="cmd"><code>npm install -g ./parking-note</code></div><p class="lab">Keep the folder: npm links to it.</p></div>
 <dl class="use"><dt>To leave a note</dt><dd><code>park 'your line'</code></dd><dt>When you come back</dt><dd>Run <code>park</code> in the project.</dd></dl></div>
 <p class="sub"><strong>If you don't see "Parked", the line wasn't saved.</strong> Claude Code also says "operation blocked by hook". That's expected: it means the line stopped before the model.</p>
 
 <h2 style="margin-top:84px">Five commands, that's all</h2>
+<p class="sub">These run in a terminal, after the steps in the Terminal tab. The plugins don't add them there, but <code>done</code> and <code>list</code> also work after the command in your coding tool.</p>
 <table><thead class="vh"><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
 <tr><th scope="row"><code>park 'your line'</code></th><td>Save a note for this project. Single quotes stop your shell from changing it.</td></tr>
 <tr><th scope="row"><code>park -</code></th><td>Type the line next, then Enter and Ctrl-D. Best when it has an apostrophe.</td></tr>
@@ -286,7 +287,7 @@ const term = $('#term');
 const put = (text, cls) => { const e = document.createElement('span'); if (cls) e.className = cls; e.textContent = text; term.append(e); };
 let later;
 function saved(line) {
-  term.textContent = ''; put('> /park ' + line + '\n\n', 'd');
+  term.textContent = ''; put('> /parking-note:park ' + line + '\n\n', 'd');
   put('Parked. You will see this when you come back:\n    '); put(line, 'hl'); put('\n');
 }
 function back(line) {
@@ -303,6 +304,8 @@ $('#try').onsubmit = (e) => {
 saved($('#line').value); back($('#line').value);
 // Tabs
 const tabs = all('[role=tab]');
+// Hidden from here, so that every tool's steps can be read without JavaScript.
+all('.panel').forEach((p, i) => { p.hidden = i > 0; });
 function pick(t, focus) {
   for (const x of tabs) { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; }
   if (focus) t.focus();

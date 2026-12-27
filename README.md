@@ -29,11 +29,12 @@ It is a small command, `park`, and it works inside Claude Code, Codex, Gemini CL
 You need Node 18 or newer. Tested on Linux and macOS. The runs inside the coding tools themselves were on Linux.
 
 ```
-npm install -g github:santhoshravindran7/parking-note
+git clone https://github.com/santhoshravindran7/parking-note
+npm install -g ./parking-note
 park install claude        or codex, gemini, opencode, copilot, all
 ```
 
-This installs from GitHub. Once the package is on npm, `npm install -g parking-note` will do the same.
+Keep the folder: npm links to it. Reading this on npmjs.com? Then `npm install -g parking-note` replaces the first two lines.
 
 `park install` adds our entries to the tool's own settings. A file that was there before is copied next to itself first (`...parking-note-backup-...`). `--dry-run` shows the exact change and writes nothing. `park uninstall <tool>` removes our entries and our own files; the backups and your notes stay. Not on Windows yet: `install` refuses there.
 
@@ -57,7 +58,7 @@ If you use both ways, the plugin stays quiet and the `park install` form does th
 
 ### Or as an MCP server, for Cursor and others
 
-[Add to Cursor](https://cursor.com/en/install-mcp?name=parking-note&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInBhcmtpbmctbm90ZSIsIm1jcCJdfQ%3D%3D) (works once the package is on npm), or run `npm install -g github:santhoshravindran7/parking-note` and give your tool the command `parking-note` with the argument `mcp`. Settings for Cursor, VS Code, Windsurf, Zed, Claude Desktop, Cline, Goose and OpenCode are in [docs/mcp.md](docs/mcp.md).
+[Add to Cursor](https://cursor.com/en/install-mcp?name=parking-note&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInBhcmtpbmctbm90ZSIsIm1jcCJdfQ%3D%3D) (works once the package is on npm), or [install the package](#install) and give your tool the command `parking-note` with the argument `mcp`. Settings for Cursor, VS Code, Windsurf, Zed, Claude Desktop, Cline, Goose and OpenCode are in [docs/mcp.md](docs/mcp.md).
 
 This is a weaker form. The AI model handles your line, so it sees the words, and the note does not appear by itself: you ask for it. The marketplaces above also list it, as `parking-note-mcp`. It is a separate plugin on purpose, so that nobody who installs `parking-note` hands their line to the model without knowing.
 
@@ -102,10 +103,9 @@ If `park install all` says "not found" for a tool you have, start that tool once
 
 ## As an MCP server
 
-`park mcp` is a local MCP server, for tools that can start one. Install the package once, then the tool starts the server by itself:
+`park mcp` is a local MCP server, for tools that can start one. [Install the package](#install) once, then the tool starts the server by itself:
 
 ```
-npm install -g github:santhoshravindran7/parking-note
 parking-note mcp
 ```
 

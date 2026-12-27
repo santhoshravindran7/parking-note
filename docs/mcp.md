@@ -3,8 +3,11 @@
 For tools that cannot run our hooks. It is a local server that your tool starts on your own computer:
 
 ```
-npm install -g github:santhoshravindran7/parking-note
+git clone https://github.com/santhoshravindran7/parking-note
+npm install -g ./parking-note
 ```
+
+Keep the folder: npm links to it.
 
 Then give your tool the command `parking-note` with the argument `mcp`.
 
