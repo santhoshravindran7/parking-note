@@ -26,7 +26,7 @@ It is a small command, `park`, and it works inside Claude Code, Codex, Gemini CL
 
 ## Install
 
-You need Node 18 or newer. Tested on Linux; a Mac test is under way.
+You need Node 18 or newer. Tested on Linux and macOS. The runs inside the coding tools themselves were on Linux.
 
 ```
 npm install -g parking-note
