@@ -4,11 +4,14 @@ const crypto = require('crypto');
 const store = require('./store');
 const git = require('./git');
 const { looksSecret } = require('./secrets');
+const hold = require('./hold');
 const { clean, ago, notesText, n, indent, cut, plainLine } = require('./format');
 
 const BUDGET = { cli: 6000, hook: 1500, mcp: 3000 };
 
-function save(cwd, text, { tool, anyway = false, mode = 'cli', typeThis = '/park', maxChars }) {
+function save(cwd, text, { tool, anyway = false, mode = 'cli', typeThis = '/park', session, literal = false, maxChars }) {
+  const held = literal || mode === 'mcp' ? null : hold.words(text);
+  if (held !== null) text = held;
   if (!text.trim()) return { ok: false, message: 'Nothing to park: the line is empty.' };
   const secret = anyway ? null : looksSecret(text);
   if (secret && mode === 'mcp') {
@@ -27,11 +30,14 @@ function save(cwd, text, { tool, anyway = false, mode = 'cli', typeThis = '/park
   }
   const p = store.projectOf(cwd);
   const snap = p.git ? git.snapshot(p.root, BUDGET[mode]) : null;
-  const { note, setAside } = store.add(p.root, { text, tool, git: snap });
+  const { note, setAside } = store.add(p.root, { text, tool, git: snap, ...(session && { session }), ...(held !== null && { hold: true }) });
   // Copilot cannot show a note by itself, so do not promise it.
   const later = mode === 'mcp' ? 'It does not come back by itself: ask for your parking notes, or run park in a terminal'
     : tool === 'copilot' ? `Type ${typeThis} to see this when you come back` : 'You will see this when you come back';
   let message = `Parked. ${later}:\n${indent(cut(clean(note.text), maxChars), '    ')}`;
+  if (held !== null) {
+    message += `\nOn hold: in coding tools where Parking note is set up, the AI is stopped when it tries to ${hold.SAYS} from this project. To let go: ${mode === 'cli' ? 'park' : typeThis} done`;
+  }
   if (setAside) message += `\nThe old notes file was damaged. A copy is in ${setAside}`;
   return { ok: true, note, root: p.root, message };
 }
@@ -92,7 +98,8 @@ function clearByCode(cwd, marks, { maxChars } = {}) {
     return { ok: false, message: `Nothing was cleared: this folder has no notes of its own. The notes shown for it belong to a folder above it: ${plainLine(l.root)}\nIf the person wants those cleared, call again with "project" set to that folder.` };
   }
   if (!l.notes.length) return { ok: !problem(l), root: l.root, message: problem(l) || 'No parked notes here.' };
-  if (marks === null) return cleared(l.root, l.notes, maxChars);
+  const kept = 'Nothing was cleared: a note that is on hold can only be cleared by the person, with park done in a terminal or /park done in their coding tool.';
+  if (marks === null) return l.notes.some(hold.isHeld) ? { ok: false, message: kept } : cleared(l.root, l.notes, maxChars);
   const picked = [];
   for (const mark of marks) {
     const m = /^[1-9]\d*-([0-9a-f]{6})$/.exec(mark);
@@ -100,6 +107,7 @@ function clearByCode(cwd, marks, { maxChars } = {}) {
     if (fits.length !== 1) return { ok: false, message: `Nothing was cleared: ${m ? `no open note here has the mark ${mark}` : 'a mark looks like 2-a1b2c3, with the number and the code'}. Call parking_note_show and use the marks it shows now.` };
     picked.push(fits[0]);
   }
+  if (picked.some(hold.isHeld)) return { ok: false, message: kept };
   return cleared(l.root, picked, maxChars);
 }
 

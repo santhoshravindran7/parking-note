@@ -25,6 +25,19 @@
           }
         ]
       }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command|mcp_.*",
+        "hooks": [
+          {
+            "name": "parking-note",
+            "type": "command",
+            "command": "node \"${extensionPath}/bin/park.js\" hook gemini hold plugin",
+            "timeout": 10000
+          }
+        ]
+      }
     ]
   }
 }

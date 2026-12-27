@@ -81,8 +81,8 @@ test('each hook file calls its own tool, as a plugin, through a file that is the
     const handlers = Object.values(json(f).hooks).flat().flatMap((g) => g.hooks || [g]);
     assert.ok(handlers.length, f);
     for (const h of handlers) {
-      const line = [h.command, ...(h.args || [])].join(' ');
-      const m = /\$\{(?:CLAUDE_PLUGIN_ROOT|PLUGIN_ROOT|extensionPath)\}\/(\S+park\.js)"? hook (\w+) \S+ plugin$/.exec(line);
+      const line = [h.command, h.bash, ...(h.args || [])].filter(Boolean).join(' ');
+      const m = /\$\{(?:CLAUDE_PLUGIN_ROOT|PLUGIN_ROOT|extensionPath)\}\/(\S+park\.js)"? hook (\w+) \S+ plugin(?: \|\| true)?$/.exec(line);
       assert.ok(m, line);
       assert.strictEqual(m[2], tool);
       assert.ok(fs.existsSync(path.join(at(dir), m[1])), m[1]);
@@ -202,7 +202,7 @@ test('OpenCode: the npm entry point has one plugin, which stands back for "park 
   const w = world(t);
   const probe = `import(process.argv[1]).then(async (m) => { const h = await m.ParkingNote({ directory: '.', client: {} }); console.log(Object.keys(m).join(), Object.keys(h).join()); process.exit(); })`;
   const ask = () => spawnSync(process.execPath, ['-e', probe, require('url').pathToFileURL(at(pkg.main)).href], { env: w.env, encoding: 'utf8' }).stdout.trim();
-  assert.strictEqual(ask(), 'ParkingNote config,command.execute.before');
+  assert.strictEqual(ask(), 'ParkingNote config,command.execute.before,tool.execute.before');
   w.run('bin/park.js', ['install', 'opencode']);
   assert.strictEqual(ask(), 'ParkingNote');
 });

@@ -55,6 +55,25 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/app/bin/park.js",
+              "hook",
+              "claude",
+              "hold",
+              "plugin"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

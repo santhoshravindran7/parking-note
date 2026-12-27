@@ -32,8 +32,13 @@ export const ParkingNote = async ({ client, directory }) => {
     config: async (c) => { (c.command ??= {}).park = { template: '$ARGUMENTS', description: 'Leave yourself one line, word for word' }; },
     'command.execute.before': async (input) => {
       if (input.command !== 'park') return;
-      await toast((await park('prompt', { cwd: directory, arguments: input.arguments })) || 'NOT saved: park did not answer');
+      await toast((await park('prompt', { cwd: directory, session_id: input.sessionID, arguments: input.arguments })) || 'NOT saved: park did not answer');
       throw new Error('Parking note: stopped on purpose, so that no model is called');
+    },
+    'tool.execute.before': async (input, output) => {
+      if (input.tool !== 'bash' && !/_(?:merge_pull_request|push_files|create_release)$/.test(input.tool)) return;
+      const no = await park('hold', { cwd: directory, tool_name: input.tool, tool_input: output.args });
+      if (no) throw new Error(no);
     },
   };
 };

@@ -25,6 +25,7 @@ const make = {
           SessionStart: { hooks: [h('session-start')] },
           UserPromptExpansion: { matcher: 'park', hooks: [h('prompt')] },
           UserPromptSubmit: { hooks: [h('activity')] },
+          PreToolUse: { matcher: 'Bash|PowerShell|mcp__.*', hooks: [h('hold')] },
         } },
         { file: path.join(dir, 'commands', 'park.md'), content: `---\ndescription: Leave yourself one line, word for word. Alone, shows your notes. "done" clears them.\nargument-hint: your line | done | list\ndisable-model-invocation: true\n---\n<!-- ${MARK} -->\n${FALLBACK}\n` },
       ],
@@ -39,6 +40,7 @@ const make = {
       files: [{ file: path.join(dir, 'hooks.json'), entries: {
         SessionStart: { matcher: 'startup|resume', hooks: [h('session-start')] },
         UserPromptSubmit: { hooks: [h('prompt')] },
+        PreToolUse: { matcher: 'Bash|mcp__.*', hooks: [h('hold')] },
       } }],
       after: ['Codex asks you to review new hooks when it starts. Until you trust them, "park:" lines go to the model and are not saved.', 'Then type: park: your line   (Codex refuses /park). Notes show after your first message.'],
       gone: 'From now on a line that starts with "park:" goes to the model as an ordinary message.',
@@ -59,6 +61,7 @@ const make = {
         { file: path.join(dir, 'settings.json'), entries: {
           SessionStart: { matcher: '*', hooks: [h('session-start')] },
           BeforeAgent: { hooks: [h('prompt')] },
+          BeforeTool: { matcher: 'run_shell_command|mcp_.*', hooks: [h('hold')] },
         } },
         { file: path.join(dir, 'commands', 'park.toml'), content: `# ${MARK}\ndescription = "Leave yourself one line, word for word"\nprompt = ${JSON.stringify(`parking-note-save: {{args}}\n${END}\n${FALLBACK}`)}\n` },
       ],
@@ -73,6 +76,8 @@ const make = {
       files: [
         { file: path.join(dir, 'hooks', 'parking-note.json'), base: { version: 1 }, entries: {
           userPromptSubmitted: { type: 'command', command: commandLine(ctx, 'copilot', 'prompt') },
+          // Copilot refuses every command when this one fails, so it must not fail, even when park.js is gone.
+          preToolUse: { type: 'command', bash: `${commandLine(ctx, 'copilot', 'hold')} || true` },
         } },
         { file: path.join(dir, 'skills', 'park', 'SKILL.md'), content: `---\nname: park\ndescription: Leave yourself one line, word for word\ndisable-model-invocation: true\n---\n<!-- ${MARK} -->\n${FALLBACK}\n` },
       ],
@@ -139,8 +144,13 @@ ${guard}  const toast = async (message) => {
     config: async (c) => { (c.command ??= {}).park = { template: '$ARGUMENTS', description: 'Leave yourself one line, word for word' }; },
     'command.execute.before': async (input) => {
       if (input.command !== 'park') return;
-      await toast((await park('prompt', { cwd: directory, arguments: input.arguments })) || 'NOT saved: park did not answer');
+      await toast((await park('prompt', { cwd: directory, session_id: input.sessionID, arguments: input.arguments })) || 'NOT saved: park did not answer');
       throw new Error('Parking note: stopped on purpose, so that no model is called');
+    },
+    'tool.execute.before': async (input, output) => {
+      if (input.tool !== 'bash' && !/_(?:merge_pull_request|push_files|create_release)$/.test(input.tool)) return;
+      const no = await park('hold', { cwd: directory, tool_name: input.tool, tool_input: output.args });
+      if (no) throw new Error(no);
     },
   };
 };

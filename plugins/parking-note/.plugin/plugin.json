@@ -1,6 +1,6 @@
 {
   "name": "parking-note",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Type /parking-note:park and one line in your own words. Type it again without a line when you come back to see it, with what changed.",
   "author": {
     "name": "Santhosh Kumar Ravindran",
