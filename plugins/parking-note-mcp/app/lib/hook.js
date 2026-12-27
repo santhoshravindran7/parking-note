@@ -63,7 +63,7 @@ function projectDir(j) {
   return cwd;
 }
 
-function answer(tool, event, input) {
+function answer(tool, event, input, via) {
   const t = Object.prototype.hasOwnProperty.call(TOOLS, tool) ? TOOLS[tool] : null;
   const ev = String(event || '').toLowerCase().replace(/[^a-z]/g, '');
   if (!t || !input || typeof input !== 'object') return null;
@@ -101,7 +101,7 @@ function answer(tool, event, input) {
     }
     // The person typed our command, so always answer and never let it reach the model.
     try {
-      const text = command(tool, words, projectDir(input), commandName(tool, input), sessionOf(tool, input));
+      const text = command(tool, words, projectDir(input), commandName(tool, input), sessionOf(tool, input), via === 'plugin' || require('./install').isSetUp(tool, 'hold'));
       mark(); // parked or read here, so the person is here
       return t.stop(text);
     } catch (e) {
@@ -126,7 +126,7 @@ function commandName(tool, j) {
 // A session is opened again from the folder it was started in, not from the project's top folder.
 const sessionOf = (tool, input) => require('./back').sessionOf(tool, input, require('./store').real(process.env.CLAUDE_PROJECT_DIR || projectDir(input)));
 
-function command(tool, words, cwd, typeThis, session) {
+function command(tool, words, cwd, typeThis, session, holds) {
   const actions = require('./actions');
   const w = words.trim();
   if (w === '') return actions.show(cwd, { mode: 'hook', maxChars: MAX_CHARS }).message;
@@ -138,7 +138,7 @@ function command(tool, words, cwd, typeThis, session) {
   const any = /^\s*--anyway\s/.exec(words);
   const lit = /^\s*--\s(?=\s*(\S[^]*))/.exec(words);
   const cut = any || (lit && (lit[1].trim() === 'list' || actions.doneWords(lit[1].trim()) || back.words(lit[1].trim()) || require('./hold').words(lit[1]) !== null) ? lit : null);
-  return actions.save(cwd, cut ? words.slice(cut[0].length) : words, { tool, anyway: !!any, mode: 'hook', typeThis, session, literal: !!cut && !any }).message;
+  return actions.save(cwd, cut ? words.slice(cut[0].length) : words, { tool, anyway: !!any, mode: 'hook', typeThis, session, holds, literal: !!cut && !any }).message;
 }
 
 // Typed for us, but we could not read it. Without an answer the tool would send the line
@@ -178,9 +178,9 @@ function readInput(done) {
 
 // Called by a plugin while "park install" also set this tool up: that one answers.
 // Only Claude Code's /parking-note:park reaches the plugin alone.
-function answeredElsewhere(tool, input) {
+function answeredElsewhere(tool, event, input) {
   if (tool === 'claude' && input && /^parking-note:/.test(input.command_name)) return false;
-  return require('./install').isSetUp(tool);
+  return require('./install').isSetUp(tool, HOLD.includes(event) ? event : undefined);
 }
 
 function main(tool, event, via) {
@@ -191,8 +191,8 @@ function main(tool, event, via) {
     let out = null;
     let input = null;
     try { input = JSON.parse(raw); } catch { /* cut off or empty */ }
-    if (via === 'plugin' && answeredElsewhere(tool, input)) return;
-    try { out = answer(tool, event, input) || unread(tool, event, raw, input); } catch { /* never break the host tool */ }
+    if (via === 'plugin' && answeredElsewhere(tool, event, input)) return;
+    try { out = answer(tool, event, input, via) || unread(tool, event, raw, input); } catch { /* never break the host tool */ }
     if (out) process.stdout.write(JSON.stringify(out) + '\n');
   });
 }

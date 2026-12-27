@@ -7,9 +7,10 @@ const { looksSecret } = require('./secrets');
 const hold = require('./hold');
 const { clean, ago, notesText, n, indent, cut, plainLine } = require('./format');
 
+const TITLES = { claude: 'Claude Code', codex: 'Codex', gemini: 'Gemini CLI', opencode: 'OpenCode', copilot: 'Copilot CLI' };
 const BUDGET = { cli: 6000, hook: 1500, mcp: 3000 };
 
-function save(cwd, text, { tool, anyway = false, mode = 'cli', typeThis = '/park', session, literal = false, maxChars }) {
+function save(cwd, text, { tool, anyway = false, mode = 'cli', typeThis = '/park', session, holds, literal = false, maxChars }) {
   const held = literal || mode === 'mcp' ? null : hold.words(text);
   if (held !== null) text = held;
   if (!text.trim()) return { ok: false, message: 'Nothing to park: the line is empty.' };
@@ -35,11 +36,21 @@ function save(cwd, text, { tool, anyway = false, mode = 'cli', typeThis = '/park
   const later = mode === 'mcp' ? 'It does not come back by itself: ask for your parking notes, or run park in a terminal'
     : tool === 'copilot' ? `Type ${typeThis} to see this when you come back` : 'You will see this when you come back';
   let message = `Parked. ${later}:\n${indent(cut(clean(note.text), maxChars), '    ')}`;
-  if (held !== null) {
-    message += `\nOn hold: in coding tools where Parking note is set up, the AI is stopped when it tries to ${hold.SAYS} from this project. To let go: ${mode === 'cli' ? 'park' : typeThis} done`;
-  }
+  if (held !== null) message += `\n${holdLine(tool, mode, holds)}\nTo let go: ${mode === 'cli' ? 'park' : typeThis} done`;
   if (setAside) message += `\nThe old notes file was damaged. A copy is in ${setAside}`;
   return { ok: true, note, root: p.root, message };
+}
+
+// Never says "on hold" for a tool that has no hook to stop the AI.
+function holdLine(tool, mode, holds) {
+  const what = `the AI is stopped when it tries to ${hold.SAYS} from this project`;
+  if (mode === 'cli') {
+    const ready = Object.entries(TITLES).filter(([t]) => require('./install').isSetUp(t, 'hold')).map(([, title]) => title);
+    return ready.length ? `On hold in ${ready.join(', ')}: ${what}. Also in tools where you use the Parking note plugin.`
+      : 'NOT holding yet, unless you use the Parking note plugin. To set up a tool: park install claude';
+  }
+  if (!holds) return `Saved, but NOT holding yet: this tool was set up by an older version. In a terminal, run: park install ${tool}\nThen start a new session.`;
+  return `On hold: ${what}.${tool === 'codex' ? ' Codex does this only after you trust the hold hook, which it asks about at start.' : ''}`;
 }
 
 function problem(l) {

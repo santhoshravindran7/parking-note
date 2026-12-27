@@ -82,7 +82,7 @@ test('each hook file calls its own tool, as a plugin, through a file that is the
     assert.ok(handlers.length, f);
     for (const h of handlers) {
       const line = [h.command, h.bash, ...(h.args || [])].filter(Boolean).join(' ');
-      const m = /\$\{(?:CLAUDE_PLUGIN_ROOT|PLUGIN_ROOT|extensionPath)\}\/(\S+park\.js)"? hook (\w+) \S+ plugin(?: \|\| true)?$/.exec(line);
+      const m = /\$\{(?:CLAUDE_PLUGIN_ROOT|PLUGIN_ROOT|extensionPath)\}\/(\S+park\.js)"? hook (\w+) \S+ plugin$/.exec(tool === 'copilot' ? line.replace(/ \|\| true$/, '') : line);
       assert.ok(m, line);
       assert.strictEqual(m[2], tool);
       assert.ok(fs.existsSync(path.join(at(dir), m[1])), m[1]);
@@ -205,6 +205,10 @@ test('OpenCode: the npm entry point has one plugin, which stands back for "park 
   assert.strictEqual(ask(), 'ParkingNote config,command.execute.before,tool.execute.before');
   w.run('bin/park.js', ['install', 'opencode']);
   assert.strictEqual(ask(), 'ParkingNote');
+  // Set up by 0.1.0, which had no hold: this one does that part only.
+  const f = path.join(w.env.HOME, '.config', 'opencode', 'plugins', 'parking-note.js');
+  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace("'tool.execute.before': hold,", ''));
+  assert.strictEqual(ask(), 'ParkingNote tool.execute.before');
 });
 
 test('"park install all" with no tools says what to do next', posix, (t) => {

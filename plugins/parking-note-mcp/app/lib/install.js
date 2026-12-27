@@ -123,13 +123,14 @@ function ownFile(action, spec, before) {
 
 // Did "park install <tool>" set this tool up, with a park.js that is still there?
 // A plugin asks this so that it stays quiet instead of doing everything twice.
-function isSetUp(tool) {
+// With an event, also that this hook is among them: an older version did not add "hold".
+function isSetUp(tool, event) {
   try {
     const [spec] = adapters.get(tool, { home: os.homedir(), env: process.env, script: '' }).files;
     const text = read(spec.file);
     if (text === null) return false;
-    if (spec.content !== undefined) return text.includes(adapters.MARK) && fs.existsSync(JSON.parse(/^const SCRIPT = (".*");$/m.exec(text)[1]));
-    return without(parse(spec.file, text), tool).ours.some(([, entry]) => (entry.hooks || [entry]).some((h) => isOurs(h, tool) && fs.existsSync(scriptOf(h))));
+    if (spec.content !== undefined) return text.includes(adapters.MARK) && (event !== 'hold' || text.includes("'tool.execute.before'")) && fs.existsSync(JSON.parse(/^const SCRIPT = (".*");$/m.exec(text)[1]));
+    return without(parse(spec.file, text), tool).ours.some(([, entry]) => (entry.hooks || [entry]).some((h) => isOurs(h, tool) && (!event || new RegExp(`\\shook ${tool} ${event}(?:\\s|$)`).test([h.command, h.bash, ...(h.args || [])].filter(Boolean).join(' '))) && fs.existsSync(scriptOf(h))));
   } catch { return false; }
 }
 

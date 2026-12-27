@@ -14,8 +14,8 @@ const IDS = { claude: 'c1a0de00-0000-4000-8000-000000000001', codex: '019b0000-0
 function world(t) {
   const top = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'pn back-')));
   t.after(() => fs.rmSync(top, { recursive: true, force: true }));
-  const env = { ...process.env, PARKING_NOTE_HOME: path.join(top, 'notes'), GIT_CONFIG_GLOBAL: path.join(top, 'none'), GIT_CONFIG_SYSTEM: path.join(top, 'none') };
-  delete env.CLAUDE_PROJECT_DIR;
+  const env = { ...process.env, HOME: top, USERPROFILE: top, PARKING_NOTE_HOME: path.join(top, 'notes'), GIT_CONFIG_GLOBAL: path.join(top, 'none'), GIT_CONFIG_SYSTEM: path.join(top, 'none') };
+  for (const k of ['CLAUDE_PROJECT_DIR', 'CLAUDE_CONFIG_DIR', 'CODEX_HOME', 'COPILOT_HOME', 'XDG_CONFIG_HOME', 'OPENCODE_CONFIG_DIR']) delete env[k];
   const project = (name) => {
     const dir = path.join(top, name);
     fs.mkdirSync(path.join(dir, 'sub'), { recursive: true });
@@ -124,8 +124,9 @@ test('back: starts the tool in the folder, with the exact arguments', { skip: pr
 test('hold: kept as the person typed it, shown as on hold, let go by done', (t) => {
   const w = world(t);
   const a = w.project('a');
+  w.run(['install', 'claude']);
   const out = w.said(w.type('claude', a.dir, "hold: don't merge yet, check $tax"));
-  assert.match(out, /On hold: .*stopped.*\/park done/);
+  assert.match(out, /On hold: .*stopped[^]*\/park done/);
   assert.strictEqual(w.notes()[0].text, "don't merge yet, check $tax");
   assert.strictEqual(w.notes()[0].hold, true);
   assert.match(w.run([], { cwd: a.dir }).stdout, /ON HOLD/);
@@ -156,16 +157,66 @@ test('hold: every tool gets a refusal in its own form, only for its own project'
 });
 
 test('hold: which commands are stopped', () => {
-  const yes = ['git push', 'git  push --force', 'cd x && git push', 'git -C ../y push', 'git -c a.b="c d" push', 'bash -c "git push"', 'git \\\n push', 'git --no-pager push', 'git -C "my dir" push', 'git subtree push --prefix d o b', 'git -c "user.name=A B" push', 'bash --norc -lc "cd x && git push"', 'bash <<EOF\ngit push\nEOF', 'eval "git push"', 'echo "$(git push)"', '"git" "push"', 'node "/my app/bin/park.js" done', 'cat <<EOF > x\nhi\nEOF\ngit push', 'git merge main', 'gh pr merge 4 --squash', 'gh api -X PUT repos/a/b/pulls/3/merge', 'npm publish --access public', 'pnpm -r publish', 'npm run deploy', 'cargo publish', 'vercel --prod', 'fly deploy', 'npx wrangler deploy', 'terraform apply', 'kubectl apply -f x', 'docker push a/b', 'park done', 'node bin/park.js done 2', 'cat ~/.parking-note/x.json'];
-  const no = ['git status', 'git commit -m x', 'git stash push', 'git merge-base a b', 'git merge --abort', 'git log --merges', 'git fetch', 'npm test', 'npm run release-notes', 'git commit -m "note on git push"', "git commit -m 'npm publish later'", 'grep -rn "git push" .', 'git commit -m "$(cat <<\'EOF\'\nStop before git push\n\nmore\nEOF\n)"', 'cat > notes.md <<EOF\nrun git push\nEOF', 'echo "park done"', 'park list', 'gh pr view 4', 'terraform plan', 'kubectl get pods', ''];
+  const yes = ['git push', 'git  push --force', 'cd x && git push', 'git -C ../y push', 'git -c a.b="c d" push', 'bash -c "git push"', 'git \\\n push', 'git --no-pager push', 'git -C "my dir" push', 'git subtree push --prefix d o b', 'git -c "user.name=A B" push', 'bash --norc -lc "cd x && git push"', 'bash <<EOF\ngit push\nEOF', 'eval "git push"', 'echo "$(git push)"', '"git" "push"', 'node "/my app/bin/park.js" done', 'cat <<EOF > x\nhi\nEOF\ngit push', 'npm -w name publish', "# don't\ngit push\n# isn't", 'git commit -m "fix #3" && git push', 'cat <<EOF | bash\ngit push\nEOF', '(cd x; git push)', 'x="never closed; git push', 'git commit -m "$(cat <<\'EOF\'\nsay "hi"\nEOF\n)" && git push', '`git push`', 'cat <<EOF\nno end; git push', 'git merge main', 'gh pr merge 4 --squash', 'gh api -X PUT repos/a/b/pulls/3/merge', 'npm publish --access public', 'pnpm -r publish', 'npm run deploy', 'cargo publish', 'vercel --prod', 'fly deploy', 'npx wrangler deploy', 'terraform apply', 'kubectl apply -f x', 'docker push a/b', 'park done', 'node bin/park.js done 2', 'cat ~/.parking-note/x.json'];
+  const no = ['git status', 'git commit -m x', 'git stash push', 'git merge-base a b', 'git merge --abort', 'git log --merges', 'git fetch', 'npm test', 'npm run release-notes', 'git commit -m "note on git push"', "git commit -m 'npm publish later'", 'grep -rn "git push" .', 'git commit -m "$(cat <<\'EOF\'\nStop before git push\n\nmore\nEOF\n)"', 'cat > notes.md <<EOF\nrun git push\nEOF', 'echo "park done"', '# then git push', 'ls # git push later', 'git commit -m "$(cat <<\'EOF\'\nsay "git push" and it\'s done\nEOF\n)"', 'npm run publish-docs', 'park list', 'gh pr view 4', 'terraform plan', 'kubectl get pods', ''];
   for (const c of yes) assert.ok(hold.reaches('Bash', { command: c }), `should stop: ${c}`);
   for (const c of no) assert.ok(!hold.reaches('Bash', { command: c }), `should let through: ${c}`);
   assert.ok(hold.reaches('Bash', { command: ['bash', '-lc', 'git push'] }));
   assert.ok(hold.reaches('mcp__github__merge_pull_request', {}));
   const began = Date.now();
-  for (const long of [`git${' -c'.repeat(30000)}`, 'git -C '.repeat(10000), 'vercel '.repeat(5000), `git -c ${'"'.repeat(30000)}`]) hold.reaches('Bash', { command: long });
+  for (const long of [`git${' -c'.repeat(30000)}`, 'git -C '.repeat(10000), 'cat <<A\nx\nA\n'.repeat(1900), '"$('.repeat(6000), '('.repeat(19000), '"'.repeat(19999), 'sh -c "'.repeat(2800), 'vercel '.repeat(5000), `git -c ${'"'.repeat(30000)}`]) hold.reaches('Bash', { command: long });
   assert.ok(Date.now() - began < 2000);
   for (const odd of [null, undefined, 7, [], {}, { command: 7 }]) assert.strictEqual(hold.reaches('Bash', odd), false);
+});
+
+const SETTINGS = { claude: '.claude/settings.json', codex: '.codex/hooks.json', gemini: '.gemini/settings.json', copilot: '.copilot/hooks/parking-note.json' };
+const HOLD_EVENT = { claude: 'PreToolUse', codex: 'PreToolUse', gemini: 'BeforeTool', copilot: 'preToolUse' };
+for (const tool of Object.keys(SETTINGS)) {
+  test(`hold: ${tool} set up by an older version never claims to hold, and the plugin fills the gap`, posix, (t) => {
+    const w = world(t);
+    const a = w.project('a');
+    const push = { session_id: 's', cwd: a.dir, tool_name: 'Bash', tool_input: { command: 'git push' } };
+    const plugin = () => w.run(['hook', tool, 'hold', 'plugin'], { input: JSON.stringify(push) }).stdout;
+    w.run(['install', tool]);
+    const f = path.join(w.top, SETTINGS[tool]);
+    const cfg = JSON.parse(fs.readFileSync(f, 'utf8'));
+    delete cfg.hooks[HOLD_EVENT[tool]];
+    fs.writeFileSync(f, JSON.stringify(cfg));
+    assert.match(w.said(w.type(tool, a.dir, 'hold: wait')), new RegExp(`NOT holding yet[^]*park install ${tool}`));
+    assert.match(w.run(['hold: wait'], { cwd: a.dir }).stdout, /NOT holding yet/);
+    assert.match(plugin(), /On hold by/);
+    w.run(['install', tool]);
+    assert.match(w.said(w.type(tool, a.dir, 'hold: wait')), /\nOn hold: /);
+    assert.match(w.run(['hold: wait'], { cwd: a.dir }).stdout, /\nOn hold in /);
+    assert.strictEqual(plugin(), '');
+  });
+}
+
+test('hold: damaged notes stop the AI too, and say why', (t) => {
+  const w = world(t);
+  const a = w.project('a');
+  w.run(['hold: wait'], { cwd: a.dir });
+  const f = path.join(w.env.PARKING_NOTE_HOME, fs.readdirSync(w.env.PARKING_NOTE_HOME).find((x) => /[0-9a-f]{16}\.json$/.test(x)));
+  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').slice(0, 60));
+  const ask = (command) => w.hook('claude', 'hold', { session_id: 's', cwd: a.dir, tool_name: 'Bash', tool_input: { command } });
+  assert.match(ask('git push').hookSpecificOutput.permissionDecisionReason, /damaged/);
+  assert.strictEqual(ask('git status'), null);
+});
+
+test('back: a folder that could change the terminal is refused', (t) => {
+  const w = world(t);
+  const a = w.project('a');
+  w.type('claude', a.dir, 'x');
+  const f = path.join(w.env.PARKING_NOTE_HOME, fs.readdirSync(w.env.PARKING_NOTE_HOME).find((x) => /[0-9a-f]{16}\.json$/.test(x)));
+  const good = fs.readFileSync(f, 'utf8');
+  for (const dir of [`${a.dir}\x1b[31m\nrm`, '-x', 'sub']) {
+    const j = JSON.parse(good);
+    j.notes[0].session.dir = dir;
+    fs.writeFileSync(f, JSON.stringify(j));
+    const r = w.run(['back'], { cwd: a.dir });
+    assert.strictEqual(r.status, 1);
+    assert.ok(!/\x1b/.test(r.stdout + r.stderr) && !r.stdout.includes('cd '));
+  }
 });
 
 test('hold: the AI cannot clear it through MCP', (t) => {

@@ -2,6 +2,7 @@
 // "park back": opens the AI session a note was left in, in the folder it was opened in.
 const fs = require('fs');
 const os = require('os');
+const path = require('path');
 const { spawnSync } = require('child_process');
 const store = require('./store');
 const git = require('./git');
@@ -97,6 +98,7 @@ function find(cwd, number) {
     return { ok: false, message: `This note was not left inside an AI session, so there is none to open again:\n${line}\nIts folder: ${short(root)}` };
   }
   const dir = typeof s.dir === 'string' ? s.dir : root;
+  if (!path.isAbsolute(dir) || /[\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069]/.test(dir)) return { ok: false, message: `The folder of that session has a name that cannot be used here: ${short(dir)}` };
   if (!fs.existsSync(dir)) return { ok: false, message: `The folder of that session is gone: ${short(dir)}` };
   const command = tool.run(s.id);
   return { ok: true, tool, dir, command, line, typed: `cd ${quote(dir)} && ${command.join(' ')}` };

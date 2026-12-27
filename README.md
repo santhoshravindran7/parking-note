@@ -70,6 +70,8 @@ Keep the folder: npm links to it. Reading this on npmjs.com? Then `npm install -
 
 `park install` adds our entries to the tool's own settings. A file that was there before is copied next to itself first (`...parking-note-backup-...`). `--dry-run` shows the exact change and writes nothing. `park uninstall <tool>` removes our entries and our own files; the backups and your notes stay. Not on Windows yet: `install` refuses there.
 
+**Updating:** after `git pull` or a new version from npm, run `park install <tool>` again. From 0.1.0 this matters: without it, `hold:` cannot stop anything, and `park` tells you so.
+
 ### Or from the tool's own marketplace
 
 You do not need `npm install` for these. In Claude Code and Copilot CLI the command then has a longer name, `/parking-note:park`; with `park install` it is `/park`.
@@ -80,7 +82,7 @@ You do not need `npm install` for these. In Claude Code and Copilot CLI the comm
 | Codex | `codex plugin marketplace add santhoshravindran7/parking-note`, then `codex plugin add parking-note@parking-note` |
 | Gemini CLI | `gemini extensions install https://github.com/santhoshravindran7/parking-note` |
 | Copilot CLI | `copilot plugin marketplace add santhoshravindran7/parking-note`, then `copilot plugin install parking-note@parking-note` |
-| OpenCode | add `"plugin": ["parking-note"]` to `opencode.json` |
+| OpenCode | once the package is on npm: add `"plugin": ["parking-note"]` to `opencode.json` |
 
 If you use both ways, the plugin stays quiet and the `park install` form does the work, so nothing is saved or shown twice. After `park uninstall`, the plugin takes over again if it is still there.
 
@@ -122,6 +124,8 @@ A `hold:` note is a brake, not a lock. Before the AI runs a command, our hook re
 
 - A script or alias that pushes inside is not seen. For something that must never happen, also protect the branch on GitHub.
 - It covers tools where Parking note is set up and its hooks run. Cursor and the MCP server alone do not hold anything.
+- The hooks look at shell commands and at MCP tools that merge or push. An AI that sets out to get past it could edit your notes or the tool's settings with its file tool.
+- If the notes file is damaged, these commands are refused until you have looked at it. If it can't be read at all, nothing is held.
 - It covers this copy of the project, not another clone or worktree.
 - It does not stop you, or commands you type yourself.
 - It is the one kind of note the AI gets to read, at the moment it is stopped.
@@ -163,7 +167,7 @@ In Claude Code: `claude mcp add --scope user parking-note -- parking-note mcp`. 
 { "mcpServers": { "parking-note": { "command": "parking-note", "args": ["mcp"] } } }
 ```
 
-OpenCode, Zed and Goose use another shape: see [docs/mcp.md](docs/mcp.md). `npx -y parking-note mcp` works too, but `npx` can run a copy it finds in the project folder, so use it only in folders you trust.
+OpenCode, Zed and Goose use another shape: see [docs/mcp.md](docs/mcp.md). Once the package is on npm, `npx -y parking-note mcp` works too, but `npx` can run a copy it finds in the project folder, so use it only in folders you trust.
 
 Then ask in your own words, for example "park this: fix the retry test next" or "show my parking notes".
 
