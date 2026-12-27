@@ -9,7 +9,7 @@ const VALUE = String.raw`(?:"[^"]*"|'[^']*'|[^\s"'])+`;
 // Each word fits one branch only, or a long line would take for ever.
 const OPTIONS = String.raw`(?:\s+(?:(?:-[cC]|--git-dir|--work-tree|--namespace)\s+${VALUE}|(?!(?:-[cC]|--git-dir|--work-tree|--namespace)\s)-\S+)){0,20}`;
 const SENDS = [
-  new RegExp(String.raw`\bgit(?:\.exe)?["']?${OPTIONS}\s+(?:push|send-pack)(?![\w-])`),
+  new RegExp(String.raw`\bgit(?:\.exe)?["']?${OPTIONS}\s+(?:push|send-pack|subtree\s+push)(?![\w-])`),
   new RegExp(String.raw`\bgit(?:\.exe)?["']?${OPTIONS}\s+merge(?![\w-])(?!\s+--(?:abort|quit)\b)`),
   /\bgh\s+(?:pr\s+merge|release\s+create|workflow\s+run)\b/,
   /\bgh\s+api\b[^\n;|&]{0,300}\/(?:merge|merges|dispatches)\b/,
@@ -34,13 +34,26 @@ function words(text) {
   return m ? m[1] : null;
 }
 
+// Leaves out words that are only talked about, such as a commit message, and keeps
+// what a shell would run: bash -c "...", eval "...", "$(...)" and quoted paths.
+function run(command) {
+  return command
+    .replace(/\\\r?\n/g, ' ')
+    .replace(/^([^\n]*)<<-?[ \t]*(["']?)(\w+)\2([^\n]*)\n(?:[^]*?\n)??[ \t]*\3(?=\W|$)/gm, (all, before, q, word, after) => (/\b(?:ba|z|da|k)?sh\b/.test(before + after) ? all : `${before}${after}\n`))
+    .replace(/"((?:[^"\\]|\\[^])*)"|'([^']*)'/g, (all, two, one, at, whole) => {
+      const inner = two ?? one;
+      if (!/\s/.test(inner)) return inner;
+      if (/(?:\b(?:ba|z|da|k)?sh(?:\s+-\S+){0,5}\s+-[a-z]*c|\beval|\s-[Cc]ommand)\s*$/.test(whole.slice(Math.max(0, at - 80), at)) || (two !== undefined && /\$\(|`/.test(inner))) return ` ; ${inner} ; `;
+      return /^[~./$]/.test(inner) && inner.includes('/') ? inner.replace(/\s/g, '_') : '_';
+    });
+}
+
 function reaches(name, input) {
   if (TOOL_NAMES.test(String(name || ''))) return true;
   let i = input;
   if (typeof i === 'string') { try { i = JSON.parse(i); } catch { /* the command itself */ } }
   const c = i && typeof i === 'object' ? i.command ?? i.cmd ?? i.script : i;
-  // A line that goes on after a backslash is one command.
-  const command = (Array.isArray(c) ? c.join(' ') : typeof c === 'string' ? c : '').replace(/\\\r?\n/g, ' ');
+  const command = Array.isArray(c) ? c.join(' ') : typeof c === 'string' ? run(c) : '';
   return CLEARS.test(command) || SENDS.some((r) => r.test(command));
 }
 
@@ -56,8 +69,9 @@ function refusal(dirs, name, input) {
     held.push(...l.notes.filter(isHeld));
   }
   if (!held.length) return null;
-  const list = held.slice(-3).map((x) => `"${cut(clean(x.text), 500)}"`).join('\n');
-  return `On hold by the person's parking note:\n${list}\nDo not ${SAYS} from this project, and do not look for another way to do it. Tell the person what is ready and stop there. Only the person can clear the note.`;
+  const list = held.slice(-3).map((x) => `"${cut(clean(x.text), 500).replace(/\s*\n\s*/g, ' ')}"`).join(' and ');
+  // One line: Claude Code shows the person only the first.
+  return `On hold by the person's parking note: ${list}. Do not ${SAYS} from this project, and do not look for another way to do it. Tell the person what is ready and stop there. Only the person can clear the note.`;
 }
 
 module.exports = { words, isHeld, refusal, reaches, SAYS };
